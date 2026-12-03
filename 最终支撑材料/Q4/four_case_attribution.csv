@@ -1,0 +1,9 @@
+﻿case,geometry,properties,description,td_seconds,td_hours
+A,const,appendix3,fixed R=2 cm + Appendix 3 (Q3-like baseline),206904.51171875,57.473475477430554
+B,linear,appendix3,moving R(t) + Appendix 3 (shrinkage only),90877.001953125,25.243611653645832
+C,const,appendix4,fixed R=2 cm + Appendix 4 (property only),467440.830078125,129.8446750217014
+D,linear,appendix4,moving R(t) + Appendix 4 (formal Q4),183926.50390625,51.09069552951389
+delta_shrinkage_B_minus_A,,,,-116027.509765625,-32.229863823784726
+delta_property_C_minus_A,,,,260536.318359375,72.37119954427084
+delta_total_D_minus_A,,,,-22978.0078125,-6.382779947916666
+delta_interaction,,,,-167486.81640625,-46.52411566840278

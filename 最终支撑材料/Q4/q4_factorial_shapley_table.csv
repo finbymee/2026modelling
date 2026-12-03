@@ -1,0 +1,17 @@
+﻿case,desc,td_h
+A,fixed R=2 cm + Appendix 3,57.473475
+B,moving R(t) + Appendix 3,25.243612
+C,fixed R=2 cm + Appendix 4,129.844675
+D,moving R(t) + Appendix 4,51.090696
+,--- Conditional effects ---,
+B-A,shrinkage | Appendix 3,-32.229864
+C-A,property | fixed R,+72.371200
+D-C,shrinkage | Appendix 4,-78.753979
+D-B,property | moving R,+25.847084
+D-A,total effect,-6.382780
+,--- Interaction ---,
+interaction,t_D - t_B - t_C + t_A,-46.524116
+,--- Shapley attribution ---,
+phi_R,geometry (order-symmetric),-55.491922
+phi_P,property (order-symmetric),+49.109142
+closure,phi_R + phi_P = D-A,-6.382780

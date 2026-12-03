@@ -1,0 +1,114 @@
+{
+  "late_dt": 2.0,
+  "pairs": [
+    {
+      "max_field": {
+        "value": 0.0006792553229024861,
+        "time_s": 105300.0,
+        "radius_cm": 1.2
+      },
+      "max_surface": {
+        "value": 0.0005315121096440834,
+        "time_s": 60.0
+      },
+      "max_M": {
+        "value": 4.0610460398937676e-06,
+        "time_s": 11460.0
+      },
+      "mean_abs_field": 8.460251844407694e-06,
+      "n_common_times": 3066,
+      "n_compared_cells": 41229,
+      "pair": [
+        400,
+        800
+      ]
+    },
+    {
+      "max_field": {
+        "value": 0.00021413186142815732,
+        "time_s": 124620.0,
+        "radius_cm": 1.2
+      },
+      "max_surface": {
+        "value": 0.0001321384801649117,
+        "time_s": 60.0
+      },
+      "max_M": {
+        "value": 1.015266309689622e-06,
+        "time_s": 11460.0
+      },
+      "mean_abs_field": 2.329192881614099e-06,
+      "n_common_times": 3066,
+      "n_compared_cells": 41229,
+      "pair": [
+        800,
+        1600
+      ]
+    },
+    {
+      "max_field": {
+        "value": 6.724045458336714e-05,
+        "time_s": 125340.0,
+        "radius_cm": 1.2
+      },
+      "max_surface": {
+        "value": 3.298910172100378e-05,
+        "time_s": 60.0
+      },
+      "max_M": {
+        "value": 2.538171424149027e-07,
+        "time_s": 11460.0
+      },
+      "mean_abs_field": 5.249468723313489e-07,
+      "n_common_times": 3066,
+      "n_compared_cells": 41229,
+      "pair": [
+        1600,
+        3200
+      ]
+    }
+  ],
+  "observed_orders": [
+    {
+      "from_grids": [
+        400,
+        800,
+        1600
+      ],
+      "observed_order": 1.9356790190331434
+    },
+    {
+      "from_grids": [
+        800,
+        1600,
+        3200
+      ],
+      "observed_order": 1.9668331360648008
+    }
+  ],
+  "richardson": {
+    "validity": "used",
+    "checks": {
+      "td_differences_signed_h": [
+        0.001427951388888889,
+        0.0003732638888888889,
+        9.548611111111112e-05
+      ],
+      "monotone_approach": true,
+      "successive_ratios": [
+        3.8255813953488373,
+        3.909090909090909
+      ],
+      "ratio_stable(max/min<=2)": true,
+      "observed_orders": [
+        1.9356790190331434,
+        1.9668331360648008
+      ],
+      "order_plausible(0.5..3)": true
+    },
+    "order_used": 1.9668331360648008,
+    "td_extrapolated_seconds": 183926.0615234375,
+    "td_extrapolated_hours": 51.090572645399305,
+    "E_td_finest_pair_h": 9.548611111111112e-05
+  }
+}

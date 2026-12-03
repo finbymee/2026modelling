@@ -1,0 +1,21 @@
+{
+  "config": {
+    "N": 1600,
+    "late_dt_s": 10.0,
+    "be_restart_at_early_end": true
+  },
+  "td_linear_s": 183926.50390625,
+  "td_pchip_s": 183913.896484375,
+  "delta_td_s": -12.607421875,
+  "delta_td_h": -0.0035020616319444446,
+  "max_valid_field_difference": {
+    "value": 0.054856641997555355,
+    "time_s": 960.0,
+    "radius_cm": 1.9
+  },
+  "surface_difference": {
+    "value": 0.0006029109084909612,
+    "time_s": 3960.0
+  },
+  "decision": "keep piecewise-linear baseline"
+}

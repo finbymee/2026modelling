@@ -1,0 +1,137 @@
+{
+  "assumption_statement": "This audit is CONDITIONAL on interpreting Appendix-4 rho(C)=760+90C as the current wet-material bulk density. The problem statement does not explicitly guarantee this interpretation.",
+  "definitions": {
+    "g(C)": "rho(C)/(1+C): current dry-solid mass per current material volume",
+    "R_ideal": "R0*sqrt(g(C0)/(2*int_0^1 g(X) xi dxi)); dry-mass-consistent ideal radius benchmark under constant-length, conserved dry-solid mass, global radial shrinkage assumptions",
+    "Delta_R_structure": "R_obs - R_ideal",
+    "S_cons": "R_obs^2 / R_ideal^2"
+  },
+  "method_note": "Post-processing of the FORMAL measured-radius Case D solution (N=1600, late dt=10 s); NOT a second coupled PDE run. Integral evaluated with solver FVM control-volume weights.",
+  "table": [
+    {
+      "time_h": 0.0,
+      "time_s": 0.0,
+      "R_obs_cm": 2.0,
+      "R_ideal_cm": 1.999999999999887,
+      "Delta_R_structure_cm": 1.1310397063368782e-13,
+      "S_cons": 1.0000000000001132,
+      "is_drying_end": false
+    },
+    {
+      "time_h": 6.0,
+      "time_s": 21600.0,
+      "R_obs_cm": 1.374,
+      "R_ideal_cm": 1.6189898227701411,
+      "Delta_R_structure_cm": -0.24498982277014086,
+      "S_cons": 0.7202532523021848,
+      "is_drying_end": false
+    },
+    {
+      "time_h": 12.0,
+      "time_s": 43200.0,
+      "R_obs_cm": 1.248,
+      "R_ideal_cm": 1.424888626728451,
+      "Delta_R_structure_cm": -0.17688862672845113,
+      "S_cons": 0.7671271097489122,
+      "is_drying_end": false
+    },
+    {
+      "time_h": 18.0,
+      "time_s": 64800.0,
+      "R_obs_cm": 1.214,
+      "R_ideal_cm": 1.3459611661809068,
+      "Delta_R_structure_cm": -0.13196116618090675,
+      "S_cons": 0.8135276420113933,
+      "is_drying_end": false
+    },
+    {
+      "time_h": 24.0,
+      "time_s": 86400.0,
+      "R_obs_cm": 1.204,
+      "R_ideal_cm": 1.3128445349330606,
+      "Delta_R_structure_cm": -0.10884453493306065,
+      "S_cons": 0.8410588258851458,
+      "is_drying_end": false
+    },
+    {
+      "time_h": 30.0,
+      "time_s": 108000.0,
+      "R_obs_cm": 1.201,
+      "R_ideal_cm": 1.2958073678421251,
+      "Delta_R_structure_cm": -0.09480736784212504,
+      "S_cons": 0.8590236582825668,
+      "is_drying_end": false
+    },
+    {
+      "time_h": 36.0,
+      "time_s": 129600.0,
+      "R_obs_cm": 1.2,
+      "R_ideal_cm": 1.285570714247617,
+      "Delta_R_structure_cm": -0.08557071424761686,
+      "S_cons": 0.8713056919025683,
+      "is_drying_end": false
+    },
+    {
+      "time_h": 42.0,
+      "time_s": 151200.0,
+      "R_obs_cm": 1.2,
+      "R_ideal_cm": 1.2787325890944903,
+      "Delta_R_structure_cm": -0.07873258909449031,
+      "S_cons": 0.8806493625351149,
+      "is_drying_end": false
+    },
+    {
+      "time_h": 48.0,
+      "time_s": 172800.0,
+      "R_obs_cm": 1.2,
+      "R_ideal_cm": 1.2738227204116928,
+      "Delta_R_structure_cm": -0.07382272041169274,
+      "S_cons": 0.8874512600087063,
+      "is_drying_end": false
+    },
+    {
+      "time_h": 51.09069552951389,
+      "time_s": 183926.50390625,
+      "R_obs_cm": 1.2,
+      "R_ideal_cm": 1.2717900617568707,
+      "Delta_R_structure_cm": -0.07179006175687067,
+      "S_cons": 0.8902902930896863,
+      "is_drying_end": true
+    }
+  ],
+  "s_cons_summary": {
+    "S_cons_0": 1.0000000000001132,
+    "S_cons_min": 0.7202532523021848,
+    "S_cons_min_time_h": 6.0,
+    "S_cons_at_drying_end": 0.8902902930896863,
+    "note": "minimum over the audited time marks (0..48 h every 6 h + drying end)",
+    "narrative": "the consistency ratio equals unity by construction at t=0, falls below unity rapidly during early shrinkage, reaches its largest deviation around 6.000 h (S_cons=0.720253), and partially recovers later while remaining below unity at drying completion (S_cons=0.890290)."
+  },
+  "uniform_dry_limit": {
+    "R_dry_ideal_cm": 1.2112029565383968,
+    "definition": "theoretical C=0 everywhere limit R0*sqrt(g(C0)/g(0)); NOT the actual drying threshold C_max=0.15 state",
+    "note": "theoretical limiting consistency check (hypothetical uniform C=0 state); distinct from R_ideal(td) at the actual drying criterion M=0.15; the two must not be mixed",
+    "attachment2_final_radius_cm": 1.198,
+    "attachment2_final_minus_R_dry_ideal_cm": -0.01320295653839687,
+    "comparison": "observed final contraction STRONGER than the idealized C=0 density relation predicts"
+  },
+  "drying_end_comparison": {
+    "td_h": 51.09069552951389,
+    "R_obs_td_cm": 1.2,
+    "R_ideal_td_cm": 1.2717900617568707,
+    "Delta_R_structure_td_cm": -0.07179006175687067,
+    "S_cons_td": 0.8902902930896863
+  },
+  "max_abs_discrepancy": {
+    "time_h": 6.0,
+    "Delta_R_structure_cm": -0.24498982277014086,
+    "S_cons": 0.7202532523021848,
+    "note": "maximum over the audited time marks (0..48 h every 6 h + drying end)"
+  },
+  "interpretation_guidance": {
+    "S_cons_approx_1": "measured radius and density/moisture relation globally consistent under stated assumptions",
+    "S_cons_below_1": "observed contraction stronger than the simple density-based dry-mass consistency relation predicts",
+    "S_cons_above_1": "observed contraction weaker",
+    "caution": "Deviations may reflect tissue deformation, pore restructuring, limitations of interpreting rho(C) as bulk density, and limitations of the constant-length/global-shrinkage assumptions. They are NOT proof of pore collapse or structural damage."
+  }
+}

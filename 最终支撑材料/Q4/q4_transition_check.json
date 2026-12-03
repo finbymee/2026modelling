@@ -1,0 +1,51 @@
+{
+  "dt2": {
+    "td_baseline_s": 183926.5234375,
+    "td_be_restart_s": 183926.5234375,
+    "delta_td_s": 0.0,
+    "max_field_diff": 2.2839177566957858e-06,
+    "max_surface_diff": 2.6309718321737563e-06
+  },
+  "dt5": {
+    "td_baseline_s": 183926.513671875,
+    "td_be_restart_s": 183926.513671875,
+    "delta_td_s": 0.0,
+    "max_field_diff": 1.429681062048438e-05,
+    "max_surface_diff": 1.6482164179931758e-05
+  },
+  "decision": "adopt one BE restart at the 600-s transition as the frozen production policy (dt=10 check passed: essentially the same physical result, and it avoids the very large 0.0625->10 s variable-step ratio)",
+  "dt10": {
+    "td_baseline_s": 183926.50390625,
+    "td_be_restart_s": 183926.50390625,
+    "delta_td_s": 0.0,
+    "max_field_diff": 5.728509149793837e-05,
+    "max_surface_diff": 6.604378844388137e-05,
+    "max_M_diff": 5.925212325230689e-07,
+    "picard_baseline": {
+      "nominal_steps": 27933,
+      "mean_iterations": 3.5563670210861704,
+      "max_iterations": 5,
+      "failed_attempts": 0,
+      "halving_event_count": 0,
+      "max_subdivision_depth": 0
+    },
+    "picard_be_restart": {
+      "nominal_steps": 27933,
+      "mean_iterations": 3.5563670210861704,
+      "max_iterations": 5,
+      "failed_attempts": 0,
+      "halving_event_count": 0,
+      "max_subdivision_depth": 0
+    },
+    "accepted_production_reference_field_error": 6.724045458336714e-05,
+    "acceptance": {
+      "abs_delta_td_s_le_1": true,
+      "field_diff_le_production_reference": true,
+      "passed": true
+    }
+  },
+  "final_policy": {
+    "be_restart_at_early_end": true,
+    "decision": "adopt one BE restart at the 600-s transition as the frozen production policy (dt=10 check passed: essentially the same physical result, and it avoids the very large 0.0625->10 s variable-step ratio)"
+  }
+}

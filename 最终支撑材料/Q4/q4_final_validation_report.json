@@ -1,0 +1,916 @@
+{
+  "production_configuration": {
+    "N": 1600,
+    "delta_xi": 0.000625,
+    "early_dt_s": 0.0625,
+    "early_end_s": 600.0,
+    "late_dt_s": 10.0,
+    "physics": "moving R(t) attachment2 piecewise-linear + Appendix 4",
+    "be_restart_at_early_end": true,
+    "transition_policy": "one Backward-Euler restart at t=600 s, then dt=10 s BDF2 (frozen by the stage-8 production transition check)"
+  },
+  "reference_configuration": {
+    "N": 3200,
+    "late_dt_s": 1.0,
+    "note": "N=3200, late dt=1 s, policy-matched BE restart (finest validated grid, in asymptotic regime).",
+    "be_restart_at_early_end": true
+  },
+  "selection_criteria": {
+    "spatial": "|td_N - td_2N| <= 0.005 h AND max valid field diff <= 1e-4 AND surface diff <= 1e-4",
+    "temporal": "largest late dt with |dtd vs finest| <= 0.005 h and max field diff <= 1e-4",
+    "criteria_table": [
+      {
+        "N": 400,
+        "E_td_vs_2N_h": 0.001427951388888889,
+        "max_field": 0.0006792553229024861,
+        "max_surface": 0.0005315121096440834,
+        "pass_td": true,
+        "pass_field": false,
+        "pass_surface": false,
+        "pass_both": false
+      },
+      {
+        "N": 800,
+        "E_td_vs_2N_h": 0.0003732638888888889,
+        "max_field": 0.00021413186142815732,
+        "max_surface": 0.0001321384801649117,
+        "pass_td": true,
+        "pass_field": false,
+        "pass_surface": false,
+        "pass_both": false
+      },
+      {
+        "N": 1600,
+        "E_td_vs_2N_h": 9.548611111111112e-05,
+        "max_field": 6.724045458336714e-05,
+        "max_surface": 3.298910172100378e-05,
+        "pass_td": true,
+        "pass_field": true,
+        "pass_surface": true,
+        "pass_both": true
+      }
+    ],
+    "note": "NOT chosen from the preliminary N=800/dt=5 run; chosen from formal convergence data."
+  },
+  "formal_caseD": {
+    "td_seconds": 183926.50390625,
+    "td_hours": 51.09069552951389,
+    "td_days": 2.128778980396412,
+    "bracket": [
+      183926.494140625,
+      183926.50390625
+    ],
+    "threshold_left": 0.15000000121038434,
+    "threshold_right": 0.14999999619573884,
+    "critical_location_m": 0.0,
+    "R_at_td_cm": 1.2,
+    "picard_statistics": {
+      "nominal_steps": 27933,
+      "mean_iterations": 3.5563670210861704,
+      "max_iterations": 5,
+      "failed_attempts": 0,
+      "halving_event_count": 0,
+      "max_subdivision_depth": 0
+    },
+    "state_ranges": {
+      "T_min_seen": 301.1499999999938,
+      "T_max_seen": 323.2000496223299,
+      "C_min_seen": 0.05261991649228433,
+      "C_max_seen": 2.5500000000000678
+    },
+    "material_property_ranges": {
+      "rho_min": 764.7357924843055,
+      "rho_max": 989.5000000000061,
+      "cp_min": 1957.4773702129933,
+      "cp_max": 3394.3661971831098,
+      "k_min": 0.12999789490353425,
+      "k_max": 0.263661971830987,
+      "D_min": 9.398312066111906e-12,
+      "D_max": 2.477124599080547e-09
+    },
+    "robin_residuals": {
+      "heat_max": 7.65058594254242e-09,
+      "heat_max_time": 1320.0,
+      "moisture_max": 5.86049628939058e-16,
+      "moisture_max_time": 250.625
+    },
+    "runtime_seconds": 26.847712800001318,
+    "hold_last_activated": false
+  },
+  "spatial_convergence": {
+    "table": [
+      {
+        "N": "400",
+        "delta_xi": "0.0025",
+        "delta_r_initial_mm": "0.05",
+        "delta_r_final_mm": "0.030000000000000002",
+        "late_dt_s": "2.0",
+        "td_seconds": "183933.0078125",
+        "td_hours": "51.092502170138886",
+        "E_td_vs_next_finer_h": "0.001427951388888889",
+        "successive_ratio": "",
+        "runtime_s": "172.42640650000249"
+      },
+      {
+        "N": "800",
+        "delta_xi": "0.00125",
+        "delta_r_initial_mm": "0.025",
+        "delta_r_final_mm": "0.015000000000000001",
+        "late_dt_s": "2.0",
+        "td_seconds": "183927.8671875",
+        "td_hours": "51.09107421875",
+        "E_td_vs_next_finer_h": "0.0003732638888888889",
+        "successive_ratio": "3.8255813953488373",
+        "runtime_s": "113.26749249999557"
+      },
+      {
+        "N": "1600",
+        "delta_xi": "0.000625",
+        "delta_r_initial_mm": "0.0125",
+        "delta_r_final_mm": "0.007500000000000001",
+        "late_dt_s": "2.0",
+        "td_seconds": "183926.5234375",
+        "td_hours": "51.09070095486111",
+        "E_td_vs_next_finer_h": "9.548611111111112e-05",
+        "successive_ratio": "3.909090909090909",
+        "runtime_s": "290.86721399999806"
+      },
+      {
+        "N": "3200",
+        "delta_xi": "0.0003125",
+        "delta_r_initial_mm": "0.00625",
+        "delta_r_final_mm": "0.0037500000000000003",
+        "late_dt_s": "2.0",
+        "td_seconds": "183926.1796875",
+        "td_hours": "51.09060546875",
+        "E_td_vs_next_finer_h": "",
+        "successive_ratio": "",
+        "runtime_s": "138.73615979999886"
+      }
+    ],
+    "field_pairs": [
+      {
+        "max_field": {
+          "value": 0.0006792553229024861,
+          "time_s": 105300.0,
+          "radius_cm": 1.2
+        },
+        "max_surface": {
+          "value": 0.0005315121096440834,
+          "time_s": 60.0
+        },
+        "max_M": {
+          "value": 4.0610460398937676e-06,
+          "time_s": 11460.0
+        },
+        "mean_abs_field": 8.460251844407694e-06,
+        "n_common_times": 3066,
+        "n_compared_cells": 41229,
+        "pair": [
+          400,
+          800
+        ]
+      },
+      {
+        "max_field": {
+          "value": 0.00021413186142815732,
+          "time_s": 124620.0,
+          "radius_cm": 1.2
+        },
+        "max_surface": {
+          "value": 0.0001321384801649117,
+          "time_s": 60.0
+        },
+        "max_M": {
+          "value": 1.015266309689622e-06,
+          "time_s": 11460.0
+        },
+        "mean_abs_field": 2.329192881614099e-06,
+        "n_common_times": 3066,
+        "n_compared_cells": 41229,
+        "pair": [
+          800,
+          1600
+        ]
+      },
+      {
+        "max_field": {
+          "value": 6.724045458336714e-05,
+          "time_s": 125340.0,
+          "radius_cm": 1.2
+        },
+        "max_surface": {
+          "value": 3.298910172100378e-05,
+          "time_s": 60.0
+        },
+        "max_M": {
+          "value": 2.538171424149027e-07,
+          "time_s": 11460.0
+        },
+        "mean_abs_field": 5.249468723313489e-07,
+        "n_common_times": 3066,
+        "n_compared_cells": 41229,
+        "pair": [
+          1600,
+          3200
+        ]
+      }
+    ],
+    "observed_orders": [
+      {
+        "from_grids": [
+          400,
+          800,
+          1600
+        ],
+        "observed_order": 1.9356790190331434
+      },
+      {
+        "from_grids": [
+          800,
+          1600,
+          3200
+        ],
+        "observed_order": 1.9668331360648008
+      }
+    ],
+    "richardson": {
+      "validity": "used",
+      "checks": {
+        "td_differences_signed_h": [
+          0.001427951388888889,
+          0.0003732638888888889,
+          9.548611111111112e-05
+        ],
+        "monotone_approach": true,
+        "successive_ratios": [
+          3.8255813953488373,
+          3.909090909090909
+        ],
+        "ratio_stable(max/min<=2)": true,
+        "observed_orders": [
+          1.9356790190331434,
+          1.9668331360648008
+        ],
+        "order_plausible(0.5..3)": true
+      },
+      "order_used": 1.9668331360648008,
+      "td_extrapolated_seconds": 183926.0615234375,
+      "td_extrapolated_hours": 51.090572645399305,
+      "E_td_finest_pair_h": 9.548611111111112e-05
+    },
+    "picard_statistics_per_grid": {
+      "400": {
+        "nominal_steps": 101267,
+        "mean_iterations": 2.740823762923756,
+        "max_iterations": 4,
+        "failed_attempts": 0,
+        "halving_event_count": 0,
+        "max_subdivision_depth": 0
+      },
+      "800": {
+        "nominal_steps": 101264,
+        "mean_iterations": 2.9560357086427556,
+        "max_iterations": 4,
+        "failed_attempts": 0,
+        "halving_event_count": 0,
+        "max_subdivision_depth": 0
+      },
+      "1600": {
+        "nominal_steps": 101264,
+        "mean_iterations": 3.0596361984515723,
+        "max_iterations": 4,
+        "failed_attempts": 0,
+        "halving_event_count": 0,
+        "max_subdivision_depth": 0
+      },
+      "3200": {
+        "nominal_steps": 101264,
+        "mean_iterations": 3.1074123084215515,
+        "max_iterations": 4,
+        "failed_attempts": 0,
+        "halving_event_count": 0,
+        "max_subdivision_depth": 0
+      }
+    }
+  },
+  "temporal_convergence": {
+    "table": [
+      {
+        "N": "1600",
+        "late_dt_s": "10.0",
+        "td_seconds": "183926.50390625",
+        "td_hours": "51.09069552951389",
+        "delta_td_vs_finest_h": "-5.4253472222222224e-06",
+        "abs_delta_td_vs_finest_h": "5.4253472222222224e-06",
+        "max_field_diff": "1.0114942977867969e-05",
+        "max_field_time_s": "1020.0",
+        "max_surface_diff": "1.0343427786052573e-05",
+        "max_M_diff": "1.5725025488411148e-06",
+        "picard_mean": "3.5563670210861704",
+        "picard_max": "5",
+        "failed_attempts": "0",
+        "halving_events": "0",
+        "runtime_s": "31.849083000000974"
+      },
+      {
+        "N": "1600",
+        "late_dt_s": "5.0",
+        "td_seconds": "183926.513671875",
+        "td_hours": "51.0906982421875",
+        "delta_td_vs_finest_h": "-2.7126736111111112e-06",
+        "abs_delta_td_vs_finest_h": "2.7126736111111112e-06",
+        "max_field_diff": "2.463649292128167e-06",
+        "max_field_time_s": "1020.0",
+        "max_surface_diff": "2.49739822133499e-06",
+        "max_M_diff": "7.568735675977933e-07",
+        "picard_mean": "3.4616348938745514",
+        "picard_max": "4",
+        "failed_attempts": "0",
+        "halving_events": "0",
+        "runtime_s": "111.14831140000024"
+      },
+      {
+        "N": "1600",
+        "late_dt_s": "2.0",
+        "td_seconds": "183926.5234375",
+        "td_hours": "51.09070095486111",
+        "delta_td_vs_finest_h": "0.0",
+        "abs_delta_td_vs_finest_h": "0.0",
+        "max_field_diff": "3.0831094011141147e-07",
+        "max_field_time_s": "1020.0",
+        "max_surface_diff": "5.823560296214225e-07",
+        "max_M_diff": "1.9796860462051313e-07",
+        "picard_mean": "3.0596361984515723",
+        "picard_max": "4",
+        "failed_attempts": "0",
+        "halving_events": "0",
+        "runtime_s": "290.86721399999806"
+      },
+      {
+        "N": "1600",
+        "late_dt_s": "1.0",
+        "td_seconds": "183926.5234375",
+        "td_hours": "51.09070095486111",
+        "delta_td_vs_finest_h": "0.0",
+        "abs_delta_td_vs_finest_h": "0.0",
+        "max_field_diff": "0.0",
+        "max_field_time_s": "",
+        "max_surface_diff": "0.0",
+        "max_M_diff": "0.0",
+        "picard_mean": "2.6615818418365498",
+        "picard_max": "4",
+        "failed_attempts": "0",
+        "halving_events": "0",
+        "runtime_s": "167.02587520000088"
+      }
+    ],
+    "transition_check_600s": {
+      "dt2": {
+        "td_baseline_s": 183926.5234375,
+        "td_be_restart_s": 183926.5234375,
+        "delta_td_s": 0.0,
+        "max_field_diff": 2.2839177566957858e-06,
+        "max_surface_diff": 2.6309718321737563e-06
+      },
+      "dt5": {
+        "td_baseline_s": 183926.513671875,
+        "td_be_restart_s": 183926.513671875,
+        "delta_td_s": 0.0,
+        "max_field_diff": 1.429681062048438e-05,
+        "max_surface_diff": 1.6482164179931758e-05
+      },
+      "decision": "adopt one BE restart at the 600-s transition as the frozen production policy (dt=10 check passed: essentially the same physical result, and it avoids the very large 0.0625->10 s variable-step ratio)",
+      "dt10": {
+        "td_baseline_s": 183926.50390625,
+        "td_be_restart_s": 183926.50390625,
+        "delta_td_s": 0.0,
+        "max_field_diff": 5.728509149793837e-05,
+        "max_surface_diff": 6.604378844388137e-05,
+        "max_M_diff": 5.925212325230689e-07,
+        "picard_baseline": {
+          "nominal_steps": 27933,
+          "mean_iterations": 3.5563670210861704,
+          "max_iterations": 5,
+          "failed_attempts": 0,
+          "halving_event_count": 0,
+          "max_subdivision_depth": 0
+        },
+        "picard_be_restart": {
+          "nominal_steps": 27933,
+          "mean_iterations": 3.5563670210861704,
+          "max_iterations": 5,
+          "failed_attempts": 0,
+          "halving_event_count": 0,
+          "max_subdivision_depth": 0
+        },
+        "accepted_production_reference_field_error": 6.724045458336714e-05,
+        "acceptance": {
+          "abs_delta_td_s_le_1": true,
+          "field_diff_le_production_reference": true,
+          "passed": true
+        }
+      },
+      "final_policy": {
+        "be_restart_at_early_end": true,
+        "decision": "adopt one BE restart at the 600-s transition as the frozen production policy (dt=10 check passed: essentially the same physical result, and it avoids the very large 0.0625->10 s variable-step ratio)"
+      }
+    }
+  },
+  "discrete_balance_validation": {
+    "terminology": {
+      "I_h": "normalized cross-sectional area-weighted moisture indicator I_h = 2*sum(V_i^norm X_i) = sum((V_i/pi) X_i); NOT a total physical moisture mass",
+      "epsilon_balance": "summed discrete storage - summed discrete RHS boundary contribution, exact BE/BDF2 operator, implicit R(t_{n+1})/C_inf(t_{n+1}) evaluation",
+      "epsilon_cum": "continuous post-processing cumulative residual I(t)-I(0)+int(2h_m/R)(X_s-C_inf)ds by trapezoidal quadrature on the accepted-substep history"
+    },
+    "notes": [
+      "Discrete algebraic residual and continuous post-processing residual are different diagnostics; reported separately.",
+      "Event-refinement (bisection) re-marches are excluded: only accepted steps of the main march enter the balance history.",
+      "td_matches_cached_bit_exact=True proves the observer hook did not alter the validated numerics.",
+      "Production run follows the frozen 600-s transition policy (be_restart_at_early_end=True); the dt=2 s refinement series stays on the baseline transition as an operator-level diagnostic."
+    ],
+    "runs": [
+      {
+        "tag": "coarse_N400_dt2",
+        "be_restart_at_early_end": false,
+        "n_accepted_substeps": 101267,
+        "td_seconds": 183933.0078125,
+        "td_hours": 51.092502170138886,
+        "runtime_seconds": 55.608287199996994,
+        "td_cached_seconds": 183933.0078125,
+        "td_matches_cached_bit_exact": true,
+        "I0": 2.55,
+        "I_final": 0.11840603414452798,
+        "max_abs_defect": 1.3940536008547055e-15,
+        "max_abs_defect_time_s": 551.9375,
+        "max_norm_defect": 1.1781504654480784e-11,
+        "max_norm_defect_time_s": 551.9375,
+        "median_norm_defect": 6.791104380324936e-13,
+        "max_abs_cum_residual": 2.76026108636529e-08,
+        "max_abs_cum_residual_time_s": 183934.0,
+        "final_cum_residual": -2.76026108636529e-08,
+        "storage_scale_max_abs": 0.00020204529544315942,
+        "boundary_scale_max_abs": 0.0002020452954425795,
+        "role": "coarse grid (refinement series dt=2 s)",
+        "n_intervals": 400,
+        "late_dt_s": 2.0
+      },
+      {
+        "tag": "prod_N1600_dt10_berestart",
+        "be_restart_at_early_end": true,
+        "n_accepted_substeps": 27933,
+        "td_seconds": 183926.50390625,
+        "td_hours": 51.09069552951389,
+        "runtime_seconds": 26.827539200006868,
+        "td_cached_seconds": 183926.50390625,
+        "td_matches_cached_bit_exact": true,
+        "I0": 2.55,
+        "I_final": 0.11840396472859831,
+        "max_abs_defect": 1.2532021861216824e-15,
+        "max_abs_defect_time_s": 29.375,
+        "max_norm_defect": 2.0342383996487155e-11,
+        "max_norm_defect_time_s": 161290.0,
+        "median_norm_defect": 2.1439688568373432e-12,
+        "max_abs_cum_residual": 2.88191273148386e-06,
+        "max_abs_cum_residual_time_s": 650.0,
+        "final_cum_residual": 1.9765207484034875e-06,
+        "storage_scale_max_abs": 0.00020144439326912517,
+        "boundary_scale_max_abs": 0.00020144439326905754,
+        "role": "production grid at production dt=10 s (BE-restart transition)",
+        "n_intervals": 1600,
+        "late_dt_s": 10.0
+      },
+      {
+        "tag": "prodgrid_N1600_dt2",
+        "be_restart_at_early_end": false,
+        "n_accepted_substeps": 101264,
+        "td_seconds": 183926.5234375,
+        "td_hours": 51.09070095486111,
+        "runtime_seconds": 88.5013214999999,
+        "td_cached_seconds": 183926.5234375,
+        "td_matches_cached_bit_exact": true,
+        "I0": 2.55,
+        "I_final": 0.11840467108180698,
+        "max_abs_defect": 1.2532021861216824e-15,
+        "max_abs_defect_time_s": 29.375,
+        "max_norm_defect": 2.515269578291805e-11,
+        "max_norm_defect_time_s": 169234.0,
+        "median_norm_defect": 2.5807381287609587e-12,
+        "max_abs_cum_residual": 3.893747583831386e-08,
+        "max_abs_cum_residual_time_s": 0.1875,
+        "final_cum_residual": -8.81174200273449e-09,
+        "storage_scale_max_abs": 0.00020144439326912517,
+        "boundary_scale_max_abs": 0.00020144439326905754,
+        "role": "production grid at refinement-series dt=2 s",
+        "n_intervals": 1600,
+        "late_dt_s": 2.0
+      },
+      {
+        "tag": "reference_N3200_dt2",
+        "be_restart_at_early_end": false,
+        "n_accepted_substeps": 101264,
+        "td_seconds": 183926.1796875,
+        "td_hours": 51.09060546875,
+        "runtime_seconds": 128.7740735999978,
+        "td_cached_seconds": 183926.1796875,
+        "td_matches_cached_bit_exact": true,
+        "I0": 2.55,
+        "I_final": 0.11840448685596548,
+        "max_abs_defect": 1.4612741355488068e-15,
+        "max_abs_defect_time_s": 9050.0,
+        "max_norm_defect": 6.422039898539681e-11,
+        "max_norm_defect_time_s": 181646.0,
+        "median_norm_defect": 6.2073081901664986e-12,
+        "max_abs_cum_residual": 4.3863078962546025e-08,
+        "max_abs_cum_residual_time_s": 0.1875,
+        "final_cum_residual": -3.334965636980769e-09,
+        "storage_scale_max_abs": 0.00020126914165954554,
+        "boundary_scale_max_abs": 0.00020126914165918738,
+        "role": "reference grid (refinement series dt=2 s)",
+        "n_intervals": 3200,
+        "late_dt_s": 2.0
+      }
+    ],
+    "refinement_series_dt2s": [
+      {
+        "n_intervals": 400,
+        "max_abs_defect": 1.3940536008547055e-15,
+        "max_norm_defect": 1.1781504654480784e-11,
+        "max_abs_cum_residual": 2.76026108636529e-08
+      },
+      {
+        "n_intervals": 1600,
+        "max_abs_defect": 1.2532021861216824e-15,
+        "max_norm_defect": 2.515269578291805e-11,
+        "max_abs_cum_residual": 3.893747583831386e-08
+      },
+      {
+        "n_intervals": 3200,
+        "max_abs_defect": 1.4612741355488068e-15,
+        "max_norm_defect": 6.422039898539681e-11,
+        "max_abs_cum_residual": 4.3863078962546025e-08
+      }
+    ],
+    "production_run": {
+      "tag": "prod_N1600_dt10_berestart",
+      "be_restart_at_early_end": true,
+      "n_accepted_substeps": 27933,
+      "td_seconds": 183926.50390625,
+      "td_hours": 51.09069552951389,
+      "runtime_seconds": 26.827539200006868,
+      "td_cached_seconds": 183926.50390625,
+      "td_matches_cached_bit_exact": true,
+      "I0": 2.55,
+      "I_final": 0.11840396472859831,
+      "max_abs_defect": 1.2532021861216824e-15,
+      "max_abs_defect_time_s": 29.375,
+      "max_norm_defect": 2.0342383996487155e-11,
+      "max_norm_defect_time_s": 161290.0,
+      "median_norm_defect": 2.1439688568373432e-12,
+      "max_abs_cum_residual": 2.88191273148386e-06,
+      "max_abs_cum_residual_time_s": 650.0,
+      "final_cum_residual": 1.9765207484034875e-06,
+      "storage_scale_max_abs": 0.00020144439326912517,
+      "boundary_scale_max_abs": 0.00020144439326905754,
+      "role": "production grid at production dt=10 s (BE-restart transition)",
+      "n_intervals": 1600,
+      "late_dt_s": 10.0
+    }
+  },
+  "radius_consistency_audit": {
+    "assumption_statement": "This audit is CONDITIONAL on interpreting Appendix-4 rho(C)=760+90C as the current wet-material bulk density. The problem statement does not explicitly guarantee this interpretation.",
+    "definitions": {
+      "g(C)": "rho(C)/(1+C): current dry-solid mass per current material volume",
+      "R_ideal": "R0*sqrt(g(C0)/(2*int_0^1 g(X) xi dxi)); dry-mass-consistent ideal radius benchmark under constant-length, conserved dry-solid mass, global radial shrinkage assumptions",
+      "Delta_R_structure": "R_obs - R_ideal",
+      "S_cons": "R_obs^2 / R_ideal^2"
+    },
+    "method_note": "Post-processing of the FORMAL measured-radius Case D solution (N=1600, late dt=10 s); NOT a second coupled PDE run. Integral evaluated with solver FVM control-volume weights.",
+    "table": [
+      {
+        "time_h": 0.0,
+        "time_s": 0.0,
+        "R_obs_cm": 2.0,
+        "R_ideal_cm": 1.999999999999887,
+        "Delta_R_structure_cm": 1.1310397063368782e-13,
+        "S_cons": 1.0000000000001132,
+        "is_drying_end": false
+      },
+      {
+        "time_h": 6.0,
+        "time_s": 21600.0,
+        "R_obs_cm": 1.374,
+        "R_ideal_cm": 1.6189898227701411,
+        "Delta_R_structure_cm": -0.24498982277014086,
+        "S_cons": 0.7202532523021848,
+        "is_drying_end": false
+      },
+      {
+        "time_h": 12.0,
+        "time_s": 43200.0,
+        "R_obs_cm": 1.248,
+        "R_ideal_cm": 1.424888626728451,
+        "Delta_R_structure_cm": -0.17688862672845113,
+        "S_cons": 0.7671271097489122,
+        "is_drying_end": false
+      },
+      {
+        "time_h": 18.0,
+        "time_s": 64800.0,
+        "R_obs_cm": 1.214,
+        "R_ideal_cm": 1.3459611661809068,
+        "Delta_R_structure_cm": -0.13196116618090675,
+        "S_cons": 0.8135276420113933,
+        "is_drying_end": false
+      },
+      {
+        "time_h": 24.0,
+        "time_s": 86400.0,
+        "R_obs_cm": 1.204,
+        "R_ideal_cm": 1.3128445349330606,
+        "Delta_R_structure_cm": -0.10884453493306065,
+        "S_cons": 0.8410588258851458,
+        "is_drying_end": false
+      },
+      {
+        "time_h": 30.0,
+        "time_s": 108000.0,
+        "R_obs_cm": 1.201,
+        "R_ideal_cm": 1.2958073678421251,
+        "Delta_R_structure_cm": -0.09480736784212504,
+        "S_cons": 0.8590236582825668,
+        "is_drying_end": false
+      },
+      {
+        "time_h": 36.0,
+        "time_s": 129600.0,
+        "R_obs_cm": 1.2,
+        "R_ideal_cm": 1.285570714247617,
+        "Delta_R_structure_cm": -0.08557071424761686,
+        "S_cons": 0.8713056919025683,
+        "is_drying_end": false
+      },
+      {
+        "time_h": 42.0,
+        "time_s": 151200.0,
+        "R_obs_cm": 1.2,
+        "R_ideal_cm": 1.2787325890944903,
+        "Delta_R_structure_cm": -0.07873258909449031,
+        "S_cons": 0.8806493625351149,
+        "is_drying_end": false
+      },
+      {
+        "time_h": 48.0,
+        "time_s": 172800.0,
+        "R_obs_cm": 1.2,
+        "R_ideal_cm": 1.2738227204116928,
+        "Delta_R_structure_cm": -0.07382272041169274,
+        "S_cons": 0.8874512600087063,
+        "is_drying_end": false
+      },
+      {
+        "time_h": 51.09069552951389,
+        "time_s": 183926.50390625,
+        "R_obs_cm": 1.2,
+        "R_ideal_cm": 1.2717900617568707,
+        "Delta_R_structure_cm": -0.07179006175687067,
+        "S_cons": 0.8902902930896863,
+        "is_drying_end": true
+      }
+    ],
+    "s_cons_summary": {
+      "S_cons_0": 1.0000000000001132,
+      "S_cons_min": 0.7202532523021848,
+      "S_cons_min_time_h": 6.0,
+      "S_cons_at_drying_end": 0.8902902930896863,
+      "note": "minimum over the audited time marks (0..48 h every 6 h + drying end)",
+      "narrative": "the consistency ratio equals unity by construction at t=0, falls below unity rapidly during early shrinkage, reaches its largest deviation around 6.000 h (S_cons=0.720253), and partially recovers later while remaining below unity at drying completion (S_cons=0.890290)."
+    },
+    "uniform_dry_limit": {
+      "R_dry_ideal_cm": 1.2112029565383968,
+      "definition": "theoretical C=0 everywhere limit R0*sqrt(g(C0)/g(0)); NOT the actual drying threshold C_max=0.15 state",
+      "note": "theoretical limiting consistency check (hypothetical uniform C=0 state); distinct from R_ideal(td) at the actual drying criterion M=0.15; the two must not be mixed",
+      "attachment2_final_radius_cm": 1.198,
+      "attachment2_final_minus_R_dry_ideal_cm": -0.01320295653839687,
+      "comparison": "observed final contraction STRONGER than the idealized C=0 density relation predicts"
+    },
+    "drying_end_comparison": {
+      "td_h": 51.09069552951389,
+      "R_obs_td_cm": 1.2,
+      "R_ideal_td_cm": 1.2717900617568707,
+      "Delta_R_structure_td_cm": -0.07179006175687067,
+      "S_cons_td": 0.8902902930896863
+    },
+    "max_abs_discrepancy": {
+      "time_h": 6.0,
+      "Delta_R_structure_cm": -0.24498982277014086,
+      "S_cons": 0.7202532523021848,
+      "note": "maximum over the audited time marks (0..48 h every 6 h + drying end)"
+    },
+    "interpretation_guidance": {
+      "S_cons_approx_1": "measured radius and density/moisture relation globally consistent under stated assumptions",
+      "S_cons_below_1": "observed contraction stronger than the simple density-based dry-mass consistency relation predicts",
+      "S_cons_above_1": "observed contraction weaker",
+      "caution": "Deviations may reflect tissue deformation, pore restructuring, limitations of interpreting rho(C) as bulk density, and limitations of the constant-length/global-shrinkage assumptions. They are NOT proof of pore collapse or structural damage."
+    }
+  },
+  "four_case_factorial_attribution": {
+    "drying_times_s": {
+      "A": 206904.51171875,
+      "B": 90877.001953125,
+      "C": 467440.830078125,
+      "D": 183926.50390625
+    },
+    "drying_times_h": {
+      "A": 57.473475477430554,
+      "B": 25.243611653645832,
+      "C": 129.8446750217014,
+      "D": 51.09069552951389
+    },
+    "delta_shrinkage_B_minus_A_h": -32.229863823784726,
+    "delta_property_C_minus_A_h": 72.37119954427084,
+    "delta_total_D_minus_A_h": -6.382779947916666,
+    "interaction_h": -46.52411566840278,
+    "caseD_vs_Q3_h": -6.382785370486111,
+    "larger_global_main_effect": "property",
+    "larger_global_main_effect_note": "B-A and C-A are GLOBAL drying-time main effects; they cannot identify the near-threshold local mechanism."
+  },
+  "shapley_attribution": {
+    "values_seconds": {
+      "t_A": 206904.51171875,
+      "t_B": 90877.001953125,
+      "t_C": 467440.830078125,
+      "t_D": 183926.50390625,
+      "B-A": -116027.509765625,
+      "C-A": 260536.318359375,
+      "D-C": -283514.326171875,
+      "D-B": 93049.501953125,
+      "interaction": -167486.81640625,
+      "phi_R": -199770.91796875,
+      "phi_P": 176792.91015625,
+      "phi_R+phi_P": -22978.0078125,
+      "D-A": -22978.0078125,
+      "closure_error": 0.0
+    },
+    "phi_R_h": -55.49192165798611,
+    "phi_P_h": 49.109141710069444,
+    "closure_check": "phi_R + phi_P = t_D - t_A to floating-point accuracy",
+    "equivalent_relations": "phi_R=(B-A)+0.5*interaction; phi_P=(C-A)+0.5*interaction",
+    "interpretation": "order-symmetric allocation of the total Q3-like to Q4 drying-time change within the two-factor model system; NOT a proof of causality"
+  },
+  "dynamic_clock_summary": {
+    "terminology": {
+      "G_R": "instantaneous geometric multiplier (R0/R(t))^2: geometric shortening of the radial diffusion path",
+      "Q_D": "Appendix-4 vs Appendix-3 diffusivity ratio at the SAME center state",
+      "Lambda_center": "local centerline diffusion-operator scale diagnostic G_R*Q_D; NOT a drying-rate ratio",
+      "tau_R": "cumulative geometric diffusion clock (hours)",
+      "tau_eff_center": "cumulative centerline transport-scale diagnostic (hours); NOT an exact equivalent drying time"
+    },
+    "lambda_center_first_crossing_of_1_h": 33.010642454045914,
+    "AD_center_crossover": {
+      "significance_threshold": 1e-10,
+      "early_significant_sign_D_minus_A": 1.0,
+      "early_significant_time_s": 840.0,
+      "late_significant_sign_D_minus_A": -1.0,
+      "first_meaningful_crossover_h": 41.197374097920914,
+      "all_crossovers_h": [
+        41.197374097920914
+      ]
+    },
+    "selected_times": {
+      "6.0000_h": {
+        "time_s": 21600.0,
+        "G_R": 2.118783225169449,
+        "D4_over_D3_center": 0.190950890616845,
+        "Lambda_center": 0.4045835438701375,
+        "tau_R_h": 9.795898160637881,
+        "tau_eff_center_h": 1.8330861745076814,
+        "tau_R_over_t": 1.6326496934396468,
+        "tau_eff_over_t": 0.3055143624179469
+      },
+      "12.0000_h": {
+        "time_s": 43200.0,
+        "G_R": 2.568211702827088,
+        "D4_over_D3_center": 0.2144613179954463,
+        "Lambda_center": 0.5507820666796267,
+        "tau_R_h": 24.10313457528866,
+        "tau_eff_center_h": 4.717232637063462,
+        "tau_R_over_t": 2.0085945479407217,
+        "tau_eff_over_t": 0.3931027197552885
+      },
+      "24.0000_h": {
+        "time_s": 86400.0,
+        "G_R": 2.7593514420370635,
+        "D4_over_D3_center": 0.2961576502227964,
+        "Lambda_center": 0.8172030392125815,
+        "tau_R_h": 56.45710485859987,
+        "tau_eff_center_h": 12.93212951417403,
+        "tau_R_over_t": 2.352379369108328,
+        "tau_eff_over_t": 0.5388387297572512
+      },
+      "36.0000_h": {
+        "time_s": 129600.0,
+        "G_R": 2.777777777777778,
+        "D4_over_D3_center": 0.3809744129028329,
+        "Lambda_center": 1.0582622580634249,
+        "tau_R_h": 89.70042099308121,
+        "tau_eff_center_h": 24.209644392370155,
+        "tau_R_over_t": 2.4916783609189226,
+        "tau_eff_over_t": 0.6724901220102821
+      },
+      "48.0000_h": {
+        "time_s": 172800.0,
+        "G_R": 2.777777777777778,
+        "D4_over_D3_center": 0.4573369836897916,
+        "Lambda_center": 1.2703805102494212,
+        "tau_R_h": 123.03375432641842,
+        "tau_eff_center_h": 38.20507685168842,
+        "tau_R_over_t": 2.563203215133717,
+        "tau_eff_over_t": 0.7959391010768421
+      },
+      "51.0907_h": {
+        "time_s": 183926.50390625,
+        "G_R": 2.777777777777778,
+        "D4_over_D3_center": 0.47569933204489656,
+        "Lambda_center": 1.3213870334580462,
+        "tau_R_h": 131.61901968618022,
+        "tau_eff_center_h": 42.21061043566517,
+        "tau_R_over_t": 2.5761837516998964,
+        "tau_eff_over_t": 0.8261897787490697
+      }
+    }
+  },
+  "sensitivity_budget": {
+    "Delta_t_numerical_h": {
+      "production_vs_reference": 8.78906249965894e-05,
+      "richardson_estimate": 9.548611111111112e-05
+    },
+    "Delta_t_radius_interp_h": -0.0035020616319444446,
+    "Delta_t_environment_h": 0.0014295789930555555,
+    "note": "deterministic sensitivity/error scales reported separately; NOT combined statistically; no probabilistic confidence interval"
+  },
+  "physical_checks": {
+    "picard_statistics_formal": {
+      "nominal_steps": 27933,
+      "mean_iterations": 3.5563670210861704,
+      "max_iterations": 5,
+      "failed_attempts": 0,
+      "halving_event_count": 0,
+      "max_subdivision_depth": 0
+    },
+    "robin_residuals": {
+      "heat_max": 7.65058594254242e-09,
+      "heat_max_time": 1320.0,
+      "moisture_max": 5.86049628939058e-16,
+      "moisture_max_time": 250.625
+    },
+    "state_ranges": {
+      "T_min_seen": 301.1499999999938,
+      "T_max_seen": 323.2000496223299,
+      "C_min_seen": 0.05261991649228433,
+      "C_max_seen": 2.5500000000000678
+    },
+    "material_property_ranges": {
+      "rho_min": 764.7357924843055,
+      "rho_max": 989.5000000000061,
+      "cp_min": 1957.4773702129933,
+      "cp_max": 3394.3661971831098,
+      "k_min": 0.12999789490353425,
+      "k_max": 0.263661971830987,
+      "D_min": 9.398312066111906e-12,
+      "D_max": 2.477124599080547e-09
+    },
+    "hold_last_activated": false,
+    "no_invalid_states": true,
+    "no_clipping": true,
+    "bracket_valid": true
+  },
+  "mechanism_interpretation_part7": {
+    "1_caseD_vs_caseA_early": "slower (D center moisture significantly above A early)",
+    "2_AD_crossover_exists": true,
+    "3_AD_crossover_time_h": 41.197374097920914,
+    "4_Lambda_center_crosses_1_h": 33.010642454045914,
+    "5_property_alone_effect": "increases drying time by 72.371200 h",
+    "6_shrinkage_alone_effect": "decreases drying time by 32.229864 h",
+    "7_factorial_interaction_h": -46.52411566840278,
+    "8_shapley_h": {
+      "phi_R": -55.49192165798611,
+      "phi_P": 49.109141710069444
+    },
+    "9_larger_absolute_shapley": "geometry (radius shrinkage)",
+    "10_radius_consistency": "S_cons at drying end = 0.890290 (<1: measured contraction stronger than the density-based dry-mass benchmark)",
+    "11_max_discrepancy": {
+      "time_h": 6.0,
+      "Delta_R_structure_cm": -0.24498982277014086,
+      "S_cons": 0.7202532523021848,
+      "note": "maximum over the audited time marks (0..48 h every 6 h + drying end)"
+    },
+    "12_final_contraction_vs_C0_limit": "observed final contraction STRONGER than the idealized C=0 density relation predicts",
+    "caution": "Structural deviations may reflect tissue deformation, pore restructuring, or limits of the rho(C)-as-bulk-density and constant-length assumptions; not proof of pore collapse. Shapley values are an order-symmetric numerical allocation within the defined two-factor model system, not a causal proof."
+  },
+  "warnings": [
+    "600-s transition: earlier dt=5 hygiene check marginally exceeded its 1e-5 field threshold (1.43e-5) with exactly zero td shift. The production dt=10 check PASSED (|dtd|=0.00000 s, field 5.729e-05 <= 6.724e-05 prod/ref); one BE restart at t=600 s is frozen as the final production policy.",
+    "stage5 cache-labelling defect found and fixed during this study: radius_tag/env_tag were not forwarded to run_and_cache, which silently produced baseline runs under sensitivity labels (detected via an impossible exact-zero field difference); caches purged and rerun."
+  ],
+  "preliminary_to_final_shift_h": -0.00037706048611596543
+}

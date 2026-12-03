@@ -1,0 +1,422 @@
+{
+  "numerical_settings": {
+    "method": "Node-centered finite volume method",
+    "time_scheme": "Backward Euler",
+    "nonlinear_solver": "Jacobi-type Picard iteration",
+    "production_dr_m": 6.25e-05,
+    "production_dr_mm": 0.0625,
+    "production_dt_s": 0.125,
+    "reference_grid_m": 3.125e-05,
+    "reference_grid_mm": 0.03125,
+    "reference_dt_s": 0.0625,
+    "output_dr_m": 0.001,
+    "output_dt_s": 1.0,
+    "temperature_tolerance": 0.0005,
+    "moisture_tolerance": 0.0005,
+    "picard_tolerance_temperature_K": 1e-07,
+    "picard_tolerance_moisture": 1e-08,
+    "picard_max_iterations_allowed": 100
+  },
+  "spatial_refinement": {
+    "comparison": {
+      "label": "0.0625 mm vs 0.03125 mm",
+      "space_ratio": 2,
+      "time_ratio": 1,
+      "strict_full_time_error": {
+        "temperature": {
+          "error": 4.954667360834719e-06,
+          "time_s": 2940.0,
+          "radius_m": 0.02
+        },
+        "moisture": {
+          "error": 0.002308471814093771,
+          "time_s": 0.25,
+          "radius_m": 0.02
+        }
+      },
+      "paper_window_error": {
+        "temperature": {
+          "error": 4.954667360834719e-06,
+          "time_s": 2940.0,
+          "radius_m": 0.02
+        },
+        "moisture": {
+          "error": 4.5654877349754486e-06,
+          "time_s": 1800.0,
+          "radius_m": 0.017125
+        }
+      },
+      "representative_times": [
+        {
+          "time_s": 1.0,
+          "temperature_full_field_error": 4.663725121645257e-07,
+          "temperature_max_radius_m": 0.02,
+          "moisture_full_field_error": 0.0011559881699199082,
+          "moisture_max_radius_m": 0.02
+        },
+        {
+          "time_s": 1800.0,
+          "temperature_full_field_error": 1.7379082350998942e-06,
+          "temperature_max_radius_m": 0.02,
+          "moisture_full_field_error": 4.5654877349754486e-06,
+          "moisture_max_radius_m": 0.017125
+        },
+        {
+          "time_s": 10800.0,
+          "temperature_full_field_error": 3.2562184060225263e-07,
+          "temperature_max_radius_m": 0.0,
+          "moisture_full_field_error": 9.579663524661441e-07,
+          "moisture_max_radius_m": 0.02
+        }
+      ]
+    },
+    "strict_full_time_convergence": {
+      "temperature_error": 4.954667360834719e-06,
+      "temperature_max_time_s": 2940.0,
+      "temperature_max_radius_m": 0.02,
+      "temperature_tolerance": 0.0005,
+      "temperature_passed": true,
+      "moisture_error": 0.002308471814093771,
+      "moisture_max_time_s": 0.25,
+      "moisture_max_radius_m": 0.02,
+      "moisture_tolerance": 0.0005,
+      "moisture_passed": false,
+      "passed": false
+    },
+    "paper_window_convergence": {
+      "temperature_error": 4.954667360834719e-06,
+      "temperature_max_time_s": 2940.0,
+      "temperature_max_radius_m": 0.02,
+      "temperature_tolerance": 0.0005,
+      "temperature_passed": true,
+      "moisture_error": 4.5654877349754486e-06,
+      "moisture_max_time_s": 1800.0,
+      "moisture_max_radius_m": 0.017125,
+      "moisture_tolerance": 0.0005,
+      "moisture_passed": true,
+      "passed": true
+    }
+  },
+  "time_refinement": {
+    "comparison": {
+      "label": "0.125 s vs 0.0625 s",
+      "space_ratio": 1,
+      "time_ratio": 2,
+      "strict_full_time_error": {
+        "temperature": {
+          "error": 0.00010892183331634442,
+          "time_s": 1305.75,
+          "radius_m": 0.0
+        },
+        "moisture": {
+          "error": 0.0004375291165268358,
+          "time_s": 0.375,
+          "radius_m": 0.02
+        }
+      },
+      "paper_window_error": {
+        "temperature": {
+          "error": 9.22597002954717e-05,
+          "time_s": 1800.0,
+          "radius_m": 0.0
+        },
+        "moisture": {
+          "error": 5.713321046041386e-06,
+          "time_s": 1800.0,
+          "radius_m": 0.0199375
+        }
+      },
+      "representative_times": [
+        {
+          "time_s": 1.0,
+          "temperature_full_field_error": 2.927438799815718e-06,
+          "temperature_max_radius_m": 0.02,
+          "moisture_full_field_error": 0.00028930721723741115,
+          "moisture_max_radius_m": 0.02
+        },
+        {
+          "time_s": 1800.0,
+          "temperature_full_field_error": 9.22597002954717e-05,
+          "temperature_max_radius_m": 0.0,
+          "moisture_full_field_error": 5.713321046041386e-06,
+          "moisture_max_radius_m": 0.0199375
+        },
+        {
+          "time_s": 10800.0,
+          "temperature_full_field_error": 4.930654654344835e-06,
+          "temperature_max_radius_m": 0.011,
+          "moisture_full_field_error": 1.3132720773079143e-06,
+          "moisture_max_radius_m": 0.0
+        }
+      ]
+    },
+    "strict_full_time_convergence": {
+      "temperature_error": 0.00010892183331634442,
+      "temperature_max_time_s": 1305.75,
+      "temperature_max_radius_m": 0.0,
+      "temperature_tolerance": 0.0005,
+      "temperature_passed": true,
+      "moisture_error": 0.0004375291165268358,
+      "moisture_max_time_s": 0.375,
+      "moisture_max_radius_m": 0.02,
+      "moisture_tolerance": 0.0005,
+      "moisture_passed": true,
+      "passed": true
+    },
+    "paper_window_convergence": {
+      "temperature_error": 9.22597002954717e-05,
+      "temperature_max_time_s": 1800.0,
+      "temperature_max_radius_m": 0.0,
+      "temperature_tolerance": 0.0005,
+      "temperature_passed": true,
+      "moisture_error": 5.713321046041386e-06,
+      "moisture_max_time_s": 1800.0,
+      "moisture_max_radius_m": 0.0199375,
+      "moisture_tolerance": 0.0005,
+      "moisture_passed": true,
+      "passed": true
+    }
+  },
+  "strict_full_time_error": {
+    "spatial_temperature": {
+      "error": 4.954667360834719e-06,
+      "time_s": 2940.0,
+      "radius_m": 0.02
+    },
+    "spatial_moisture": {
+      "error": 0.002308471814093771,
+      "time_s": 0.25,
+      "radius_m": 0.02
+    },
+    "temporal_temperature": {
+      "error": 0.00010892183331634442,
+      "time_s": 1305.75,
+      "radius_m": 0.0
+    },
+    "temporal_moisture": {
+      "error": 0.0004375291165268358,
+      "time_s": 0.375,
+      "radius_m": 0.02
+    }
+  },
+  "paper_window_error": {
+    "spatial_temperature": {
+      "error": 4.954667360834719e-06,
+      "time_s": 2940.0,
+      "radius_m": 0.02
+    },
+    "spatial_moisture": {
+      "error": 4.5654877349754486e-06,
+      "time_s": 1800.0,
+      "radius_m": 0.017125
+    },
+    "temporal_temperature": {
+      "error": 9.22597002954717e-05,
+      "time_s": 1800.0,
+      "radius_m": 0.0
+    },
+    "temporal_moisture": {
+      "error": 5.713321046041386e-06,
+      "time_s": 1800.0,
+      "radius_m": 0.0199375
+    }
+  },
+  "strict_full_time_convergence": {
+    "spatial": {
+      "temperature_error": 4.954667360834719e-06,
+      "temperature_max_time_s": 2940.0,
+      "temperature_max_radius_m": 0.02,
+      "temperature_tolerance": 0.0005,
+      "temperature_passed": true,
+      "moisture_error": 0.002308471814093771,
+      "moisture_max_time_s": 0.25,
+      "moisture_max_radius_m": 0.02,
+      "moisture_tolerance": 0.0005,
+      "moisture_passed": false,
+      "passed": false
+    },
+    "temporal": {
+      "temperature_error": 0.00010892183331634442,
+      "temperature_max_time_s": 1305.75,
+      "temperature_max_radius_m": 0.0,
+      "temperature_tolerance": 0.0005,
+      "temperature_passed": true,
+      "moisture_error": 0.0004375291165268358,
+      "moisture_max_time_s": 0.375,
+      "moisture_max_radius_m": 0.02,
+      "moisture_tolerance": 0.0005,
+      "moisture_passed": true,
+      "passed": true
+    },
+    "passed": false
+  },
+  "paper_window_convergence": {
+    "spatial": {
+      "temperature_error": 4.954667360834719e-06,
+      "temperature_max_time_s": 2940.0,
+      "temperature_max_radius_m": 0.02,
+      "temperature_tolerance": 0.0005,
+      "temperature_passed": true,
+      "moisture_error": 4.5654877349754486e-06,
+      "moisture_max_time_s": 1800.0,
+      "moisture_max_radius_m": 0.017125,
+      "moisture_tolerance": 0.0005,
+      "moisture_passed": true,
+      "passed": true
+    },
+    "temporal": {
+      "temperature_error": 9.22597002954717e-05,
+      "temperature_max_time_s": 1800.0,
+      "temperature_max_radius_m": 0.0,
+      "temperature_tolerance": 0.0005,
+      "temperature_passed": true,
+      "moisture_error": 5.713321046041386e-06,
+      "moisture_max_time_s": 1800.0,
+      "moisture_max_radius_m": 0.0199375,
+      "moisture_tolerance": 0.0005,
+      "moisture_passed": true,
+      "passed": true
+    },
+    "passed": true
+  },
+  "strict_full_time_convergence_passed": false,
+  "paper_window_convergence_passed": true,
+  "early_boundary_layer_analysis": {
+    "spatial": {
+      "max_moisture_error_time_s": 0.25,
+      "max_moisture_error_radius_m": 0.02,
+      "early_surface_concentration": true,
+      "paper_error_much_smaller_than_full_error": true,
+      "error_ratio_paper_to_full": 0.001977709975535355,
+      "localized_early_surface_error": true
+    },
+    "temporal": {
+      "max_moisture_error_time_s": 0.375,
+      "max_moisture_error_radius_m": 0.02,
+      "early_surface_concentration": true,
+      "paper_error_much_smaller_than_full_error": true,
+      "error_ratio_paper_to_full": 0.013058150486976701,
+      "localized_early_surface_error": true
+    },
+    "statement": "The dominant spatial discretization error occurs within the first few seconds near the surface because of the initially thin moisture diffusion boundary layer. The error rapidly decays as the boundary layer develops. This does not imply complete grid independence in the strict full-time sense."
+  },
+  "paper_table_sensitivity": {
+    "file": "D:\\虚拟C盘\\CUMCM2026Problems\\A题\\Q2\\output\\paper_table_difference.csv",
+    "max_abs_delta_T": {
+      "error": 3.4351530757703586e-06,
+      "time_h": 1.5,
+      "radius_cm": 2.0
+    },
+    "max_abs_delta_C": {
+      "error": 2.778531908109727e-06,
+      "time_h": 0.5,
+      "radius_cm": 1.5
+    },
+    "rounded_temperature_cells_changed": 0,
+    "rounded_moisture_cells_changed": 0,
+    "total_variable_cells": 30
+  },
+  "final_production_grid": {
+    "dr_m": 6.25e-05,
+    "dr_mm": 0.0625
+  },
+  "reference_grid": {
+    "dr_m": 3.125e-05,
+    "dr_mm": 0.03125
+  },
+  "final_time_step": 0.125,
+  "reference_time_step": 0.0625,
+  "selection_reason": "The production configuration is fixed at dr=0.0625 mm and dt=0.125 s. The finer spatial and temporal cases are used only as validation references. Strict full-time convergence is evaluated separately from paper-window convergence; the reference cases do not overwrite production results.",
+  "final_recommended_configuration": {
+    "dr_m": 6.25e-05,
+    "dr_mm": 0.0625,
+    "dt_s": 0.125,
+    "output_dr_m": 0.001,
+    "output_dt_s": 1.0,
+    "reason": "The production configuration is fixed at dr=0.0625 mm and dt=0.125 s. The finer spatial and temporal cases are used only as validation references. Strict full-time convergence is evaluated separately from paper-window convergence; the reference cases do not overwrite production results."
+  },
+  "physical_checks": {
+    "finite": true,
+    "temperature_surface_ge_center": true,
+    "moisture_surface_le_center": true,
+    "temperature_within_environment_envelope": true,
+    "moisture_positive": true,
+    "moisture_not_above_initial": true,
+    "all_passed": true,
+    "temperature_min": 301.1499999999988,
+    "temperature_max": 323.11640963709635,
+    "moisture_min": 1.0081233733930302,
+    "moisture_max": 2.550000000000008
+  },
+  "material_property_ranges": {
+    "rho_min": 779.0397917943078,
+    "rho_max": 976.400000000001,
+    "cp_min": 2823.533910390619,
+    "cp_max": 3415.2957746478887,
+    "k_min": 0.4007685986653638,
+    "k_max": 0.48295774647887346,
+    "D_min": 5.547430210904491e-09,
+    "D_max": 1.2521840335469129e-08,
+    "all_positive_and_finite": true
+  },
+  "surface_residuals": {
+    "heat_max": 7.456264938809909e-09,
+    "heat_mean": 4.061843720869667e-10,
+    "heat_max_time": 4967.125,
+    "moisture_max": 8.031656138418126e-16,
+    "moisture_mean": 4.840384918196904e-17,
+    "moisture_max_time": 180.0,
+    "halving_events": 0
+  },
+  "picard_statistics": {
+    "nominal_steps": 86400,
+    "accepted_substeps": 86400,
+    "halved_nominal_step_count": 0,
+    "substep_count_distribution": {
+      "1": 86400
+    },
+    "failed_attempts": 0,
+    "convergence_failure_count": 0,
+    "halving_event_count": 0,
+    "max_subdivision_depth": 0,
+    "mean_iterations": 2.573425925925926,
+    "median_iterations": 3.0,
+    "max_iterations": 3,
+    "max_iteration_time": 0.125
+  },
+  "runtime_statistics": {
+    "production_elapsed_seconds": 36.87963079940528,
+    "time_reference_elapsed_seconds": 53.251952099613845,
+    "spatial_reference_elapsed_seconds": 35.30808729957789,
+    "total_validation_elapsed_seconds": 126.81770369969308
+  },
+  "final_representative_metrics": [
+    {
+      "time_s": 1.0,
+      "T_center_K": 301.15,
+      "T_surface_K": 301.1501349453011,
+      "T_center_C": 28.0,
+      "T_surface_C": 28.000134945301113,
+      "C_center": 2.549999999999999,
+      "C_surface": 2.5217749640927334
+    },
+    {
+      "time_s": 1800.0,
+      "T_center_K": 305.33943011790467,
+      "T_surface_K": 308.5631378870833,
+      "T_center_C": 32.18943011790469,
+      "T_surface_C": 35.41313788708334,
+      "C_center": 2.5499337546737793,
+      "C_surface": 1.6486286794183798
+    },
+    {
+      "time_s": 10800.0,
+      "T_center_K": 322.9994879064573,
+      "T_surface_K": 323.11640963709635,
+      "T_center_C": 49.84948790645734,
+      "T_surface_C": 49.966409637096376,
+      "C_center": 1.7661795866935157,
+      "C_surface": 1.0081233733930302
+    }
+  ]
+}

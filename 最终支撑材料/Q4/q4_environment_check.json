@@ -1,0 +1,21 @@
+{
+  "config": {
+    "N": 1600,
+    "late_dt_s": 10.0,
+    "be_restart_at_early_end": true
+  },
+  "baseline_long_term": {
+    "T_inf_K": 323.15,
+    "C_inf": 0.05
+  },
+  "alternative_long_term": {
+    "description": "attachment-1 tail average (last 3600 s)",
+    "T_inf_C": 49.998934426229496,
+    "C_inf": 0.049987540983606554
+  },
+  "td_baseline_s": 183926.50390625,
+  "td_tail_average_s": 183931.650390625,
+  "delta_td_s": 5.146484375,
+  "delta_td_h": 0.0014295789930555555,
+  "note": "concise check only; Q4 conclusion is not an artifact of the exact long-term boundary constant if |delta| is small"
+}

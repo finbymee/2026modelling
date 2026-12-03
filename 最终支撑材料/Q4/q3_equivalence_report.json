@@ -1,0 +1,139 @@
+{
+  "gate1_metric_audit": {
+    "metric_definition": {
+      "matrix_abs": "max over bands {lower, diagonal, upper} of max|A4_band - A3_band|",
+      "matrix_scale": "max over bands {lower, diagonal, upper} of max|A3_band| (global matrix scale)",
+      "matrix_rel": "matrix_abs / matrix_scale",
+      "tolerance": "matrix_rel <= 1e-12"
+    },
+    "worst_abs_entry": {
+      "config": {
+        "n": 1600,
+        "state": "random-seeded",
+        "dt": 5.0,
+        "scheme": "BE",
+        "equation": "heat"
+      },
+      "band": "diagonal",
+      "row_index": 1168,
+      "abs_difference": 7.77436071075499e-09,
+      "reference_entry_magnitude": 20965.502405751624,
+      "entry_relative_ratio": 3.7081680945657625e-13,
+      "matrix_scale_of_config": 32439.825751651897
+    },
+    "relative_difference_at_worst_abs_config": 2.396548233727521e-13,
+    "recomputed_max_relative_matrix_difference": 2.948048873802231e-13,
+    "max_relative_config": {
+      "n": 1600,
+      "state": "mid-drying",
+      "dt": 5.0,
+      "scheme": "BE",
+      "equation": "moisture"
+    },
+    "tolerance": 1e-12,
+    "consistent": true,
+    "gate1_pass": true,
+    "audit_file": "D:\\虚拟C盘\\CUMCM2026Problems\\A题\\Q4\\gate1_metric_audit.json"
+  },
+  "configuration": {
+    "mode": "A (Q3-equivalence regression)",
+    "radius_m": 0.02,
+    "properties": "Appendix 3",
+    "n_intervals": 1600,
+    "delta_xi": 0.000625,
+    "delta_r_mm": 0.0125,
+    "early_dt_s": 0.0625,
+    "early_end_s": 600.0,
+    "late_dt_s": 5.0,
+    "scheme": "bdf2",
+    "picard_tolerances": [
+      1e-07,
+      1e-08
+    ],
+    "environment": "attachment1 piecewise-linear; t>14400 s: 323.15 K / 0.05"
+  },
+  "drying_time_q3_reference": 206904.53125,
+  "drying_time_xi": 206904.53125,
+  "delta_td_seconds": 0.0,
+  "delta_td_hours": 0.0,
+  "max_C_field_difference": 4.999869999999795e-05,
+  "max_C_difference_time": 116040.0,
+  "max_C_difference_radius_cm": 1.5,
+  "field_mean_abs_difference": 2.484510384817073e-05,
+  "field_mean_signed_difference": -5.96259047614328e-08,
+  "field_compared_cells": 72450,
+  "field_reference_note": "frozen Q3 result3.xlsx values are 4-decimal quantized",
+  "representative_time_max_abs_C": {
+    "600.000000": 3.8571399999742795e-05,
+    "1800.000000": 4.717999999970246e-05,
+    "10800.000000": 4.816839999999267e-05,
+    "86400.000000": 4.879350000000504e-05,
+    "172800.000000": 4.759500000001138e-05,
+    "206880.000000": 4.971930000000069e-05,
+    "206904.531250": 4.967710000000625e-05,
+    "1.000000": null
+  },
+  "max_T_field_difference_if_available": null,
+  "max_T_note": "frozen Q3 outputs contain no temperature field reference (result3.xlsx: moisture only)",
+  "threshold_left": 0.1500000016172772,
+  "threshold_right": 0.1499999987727961,
+  "bracket": [
+    206904.521484375,
+    206904.53125
+  ],
+  "bracket_width_seconds": 0.009765625,
+  "bracket_valid_unrounded": true,
+  "critical_location": 0.0,
+  "picard_statistics": {
+    "nominal_steps": 50861,
+    "accepted_substeps": 50861,
+    "mean_iterations": 3.409252669039146,
+    "max_iterations": 4,
+    "failed_attempts": 0,
+    "halving_event_count": 0,
+    "max_subdivision_depth": 0
+  },
+  "frozen_q3_picard_statistics": {
+    "nominal_steps": 50861,
+    "mean_iterations": 3.409252669039146,
+    "max_iterations": 4,
+    "failed_attempts": 0,
+    "halving_event_count": 0
+  },
+  "state_ranges": {
+    "T_min_seen": 301.1499999999741,
+    "T_max_seen": 323.1898619890014,
+    "C_min_seen": 0.05265950434101657,
+    "C_max_seen": 2.5500000000000127
+  },
+  "frozen_q3_state_ranges": {
+    "T_min_seen": 301.14999999998656,
+    "T_max_seen": 323.18986198906225,
+    "C_min_seen": 0.0526595043410127,
+    "C_max_seen": 2.5500000000000154
+  },
+  "material_property_ranges": {
+    "rho_min": 656.7404165556501,
+    "rho_max": 976.4000000000017,
+    "cp_min": 1586.8689526697578,
+    "cp_max": 3415.29577464789,
+    "k_min": 0.22900957675968858,
+    "k_max": 0.4829577464788736,
+    "D_min": 3.124570422989306e-12,
+    "D_max": 1.252185981583805e-08
+  },
+  "robin_residuals": {
+    "heat_max": 1.0895234936469933e-08,
+    "heat_max_time": 4975.0,
+    "moisture_max": 6.238921162593995e-16,
+    "moisture_max_time": 19215.0
+  },
+  "frozen_q3_robin_residuals": {
+    "heat_max": 1.0956983764742745e-08,
+    "heat_max_time": 4975.0,
+    "moisture_max": 6.237819424192523e-16,
+    "moisture_max_time": 19215.0
+  },
+  "runtime_seconds": 47.05253739999898,
+  "gate2_pass": true
+}

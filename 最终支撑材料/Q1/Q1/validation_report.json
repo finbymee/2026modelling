@@ -1,0 +1,175 @@
+{
+  "numerical_settings": {
+    "method": "Node-centered finite volume method",
+    "time_scheme": "Backward Euler",
+    "nonlinear_solver": "Picard iteration",
+    "calculation_dr_m": 0.00025,
+    "calculation_dr_mm": 0.25,
+    "calculation_dt_s": 0.25,
+    "output_dr_m": 0.001,
+    "output_dr_cm": 0.1,
+    "output_dt_s": 1.0,
+    "picard_tolerance": 1e-08,
+    "picard_max_iterations_allowed": 100,
+    "picard_max_iterations_used": 3,
+    "picard_halving_events": 0,
+    "final_elapsed_seconds": 6.788130600005388
+  },
+  "grid_convergence": {
+    "description": "固定 dt=1 s，比较 t=1800 s 的中心和表面结果。",
+    "stability_tolerance": 0.0005,
+    "cases": [
+      {
+        "dr_m": 0.001,
+        "dr_mm": 1.0,
+        "dt_s": 1.0,
+        "elapsed_seconds": 1.2242844002321362,
+        "picard_max_iterations": 3,
+        "T_center": 33.576397260006665,
+        "T_surface": 36.78599499058003,
+        "C_center": 2.549982117895883,
+        "C_surface": 1.512642953398067,
+        "error_to_next": 0.0017467410341440726,
+        "selected": false
+      },
+      {
+        "dr_m": 0.0005,
+        "dr_mm": 0.5,
+        "dt_s": 1.0,
+        "elapsed_seconds": 1.3696713000535965,
+        "picard_max_iterations": 3,
+        "T_center": 33.57650785763566,
+        "T_surface": 36.786200221865585,
+        "C_center": 2.549989935786441,
+        "C_surface": 1.510896212363923,
+        "error_to_next": 0.0004307994393737413,
+        "selected": false
+      },
+      {
+        "dr_m": 0.00025,
+        "dr_mm": 0.25,
+        "dt_s": 1.0,
+        "elapsed_seconds": 1.7318811994045973,
+        "picard_max_iterations": 3,
+        "T_center": 33.57653546298474,
+        "T_surface": 36.786251299751065,
+        "C_center": 2.5499916107109657,
+        "C_surface": 1.5104654129245492,
+        "error_to_next": null,
+        "selected": true
+      }
+    ],
+    "selected_dr_m": 0.00025,
+    "selection_reason": "选用 0.25；相邻加密终止时刻最大变化 0.000430799 不超过 0.0005，单次计算成本 1.732 s，精度和成本较均衡。"
+  },
+  "time_convergence": {
+    "description": "在选定空间网格上比较 t=1800 s 的中心和表面结果。",
+    "stability_tolerance": 0.0005,
+    "cases": [
+      {
+        "dr_m": 0.00025,
+        "dt_s": 1.0,
+        "elapsed_seconds": 1.7107497993856668,
+        "picard_max_iterations": 3,
+        "T_center": 33.57653546298474,
+        "T_surface": 36.786251299751065,
+        "C_center": 2.5499916107109657,
+        "C_surface": 1.5104654129245492,
+        "error_to_next": 0.0006000984798646414,
+        "selected": false
+      },
+      {
+        "dr_m": 0.00025,
+        "dt_s": 0.5,
+        "elapsed_seconds": 3.4122754000127316,
+        "picard_max_iterations": 3,
+        "T_center": 33.57593536450487,
+        "T_surface": 36.78589734248772,
+        "C_center": 2.5499917459557087,
+        "C_surface": 1.5104215489897237,
+        "error_to_next": 0.0002999397180829533,
+        "selected": false
+      },
+      {
+        "dr_m": 0.00025,
+        "dt_s": 0.25,
+        "elapsed_seconds": 6.753787900321186,
+        "picard_max_iterations": 3,
+        "T_center": 33.57563542478679,
+        "T_surface": 36.78572036269599,
+        "C_center": 2.5499918131313,
+        "C_surface": 1.51039961678131,
+        "error_to_next": null,
+        "selected": true
+      }
+    ],
+    "selected_dt_s": 0.25,
+    "selection_reason": "选用 0.25；相邻加密终止时刻最大变化 0.00029994 不超过 0.0005，单次计算成本 6.754 s，精度和成本较均衡。",
+    "backward_euler_note": "Backward Euler 为一阶时间格式；时间步减半后终止时刻差异同步减小，说明时间离散误差可控，未观察到非物理振荡。"
+  },
+  "physical_validation": {
+    "checks": {
+      "temperature_surface_ge_center": true,
+      "moisture_surface_le_center": true,
+      "temperature_surface_gt_center_final": true,
+      "moisture_surface_lt_center_final": true,
+      "moisture_positive": true,
+      "moisture_not_above_initial": true,
+      "temperature_bounded": true,
+      "moisture_bounded": true
+    },
+    "all_checks_passed": true,
+    "final_time_s": 1800.0,
+    "temperature_final": {
+      "center": 33.57563542478679,
+      "surface": 36.78572036269599,
+      "surface_minus_center": 3.210084937909201
+    },
+    "moisture_final": {
+      "center": 2.5499918131313,
+      "surface": 1.51039961678131,
+      "surface_minus_center": -1.03959219634999
+    },
+    "bounds": {
+      "temperature_min": 27.999999999999982,
+      "temperature_max": 36.78572036269599,
+      "moisture_min": 1.51039961678131,
+      "moisture_max": 2.550000000000009
+    },
+    "final_profile": {
+      "distance_cm": [
+        0.0,
+        0.5,
+        1.0,
+        1.5,
+        2.0
+      ],
+      "temperature": [
+        33.57563542478679,
+        33.77228774658912,
+        34.36443214222367,
+        35.36235085958093,
+        36.78572036269599
+      ],
+      "moisture": [
+        2.5499918131313,
+        2.5497168055344055,
+        2.5382492169967827,
+        2.3755185689028497,
+        1.51039961678131
+      ]
+    }
+  },
+  "surface_equation_residuals": {
+    "heat_max": 3.9541703245049575e-12,
+    "moisture_max": 3.1922554199646444e-19
+  },
+  "final_recommended_configuration": {
+    "dr_m": 0.00025,
+    "dr_mm": 0.25,
+    "dt_s": 0.25,
+    "output_dr_m": 0.001,
+    "output_dt_s": 1.0,
+    "reason": "采用三档网格和三档时间步中满足稳定性与计算成本要求的最细配置；不继续无限加密。正式结果由细计算网格映射到题目输出网格。"
+  }
+}

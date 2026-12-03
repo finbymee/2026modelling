@@ -1,0 +1,406 @@
+{
+  "analysis_type": "Q2_physical_parameter_sensitivity_OAT",
+  "design": {
+    "method": "One-at-a-time deterministic ±20% perturbation",
+    "factors": [
+      "h",
+      "h_m",
+      "rho(C)",
+      "cp(C)",
+      "k(C)",
+      "D(C,T)"
+    ],
+    "multipliers": [
+      0.8,
+      1.0,
+      1.2
+    ],
+    "total_runs": 13,
+    "baseline_run": "yes (run 1 of 13)",
+    "grid": {
+      "dr_mm": 0.0625,
+      "dt_s": 0.125
+    },
+    "times_tested": [
+      {
+        "label": "1h",
+        "seconds": 3600.0
+      },
+      {
+        "label": "3h",
+        "seconds": 10800.0
+      }
+    ]
+  },
+  "baseline_values": {
+    "1h": {
+      "Tc_K": 313.53157252060987,
+      "Ts_K": 316.1476294721106,
+      "Cc": 2.525728090960781,
+      "Cs": 1.4710970342182845,
+      "Cbar_A": 2.064959149815475,
+      "Tbar_A": 314.8573597292628
+    },
+    "3h": {
+      "Tc_K": 322.9994879064573,
+      "Ts_K": 323.11640963709635,
+      "Cc": 1.7661795866935157,
+      "Cs": 1.0081233733930302,
+      "Cbar_A": 1.3825247111241863,
+      "Tbar_A": 323.0543222614822
+    }
+  },
+  "rankings": {
+    "1h": {
+      "Tc_ranking": [
+        [
+          "h",
+          0.014686651035980712
+        ],
+        [
+          "rho(C)",
+          -0.009800529479317309
+        ],
+        [
+          "cp(C)",
+          -0.009583145203146178
+        ],
+        [
+          "k(C)",
+          0.004125206306691205
+        ],
+        [
+          "h_m",
+          0.0007040806565804736
+        ],
+        [
+          "D(C,T)",
+          0.00012529391460123557
+        ]
+      ],
+      "Cbar_ranking": [
+        [
+          "h_m",
+          -0.15309571899081095
+        ],
+        [
+          "D(C,T)",
+          -0.01716597021990068
+        ],
+        [
+          "h",
+          -0.004597881364838687
+        ],
+        [
+          "rho(C)",
+          0.0020116473084602175
+        ],
+        [
+          "cp(C)",
+          0.002007711424965841
+        ],
+        [
+          "k(C)",
+          3.539776974517994e-05
+        ]
+      ]
+    },
+    "3h": {
+      "Tc_ranking": [
+        [
+          "h",
+          0.0014463194838341216
+        ],
+        [
+          "rho(C)",
+          -0.0005125624674135813
+        ],
+        [
+          "cp(C)",
+          -0.0004380925681670918
+        ],
+        [
+          "k(C)",
+          0.00023872827878174892
+        ],
+        [
+          "h_m",
+          0.00017464112970707024
+        ],
+        [
+          "D(C,T)",
+          3.362689070174006e-05
+        ]
+      ],
+      "Cbar_ranking": [
+        [
+          "h_m",
+          -0.42196899319796816
+        ],
+        [
+          "D(C,T)",
+          -0.06917401926082542
+        ],
+        [
+          "h",
+          -0.01503808953909395
+        ],
+        [
+          "rho(C)",
+          0.0067745527064522896
+        ],
+        [
+          "cp(C)",
+          0.0065139748687481945
+        ],
+        [
+          "k(C)",
+          -0.0011107502898990316
+        ]
+      ]
+    }
+  },
+  "cross_effects": {
+    "1h": {
+      "thermal_to_moisture": {
+        "h": {
+          "Cc": -0.004845931257459074,
+          "Cs": 0.035289684228321516,
+          "Cbar": -0.004597881364838687
+        },
+        "rho(C)": {
+          "Cc": 0.003283645968707303,
+          "Cs": -0.016788849914674116,
+          "Cbar": 0.0020116473084602175
+        },
+        "cp(C)": {
+          "Cc": 0.0033316173861951035,
+          "Cs": -0.01645985842795716,
+          "Cbar": 0.002007711424965841
+        },
+        "k(C)": {
+          "Cc": -0.0010011112846910052,
+          "Cs": 0.0022393103988420913,
+          "Cbar": 3.539776974517994e-05
+        }
+      },
+      "moisture_to_temperature": {
+        "h_m": {
+          "Tc_K": 0.0007040806565804736,
+          "Ts_K": 0.0008253489852624345,
+          "Tbar_K": 0.0007507495714379082
+        },
+        "D(C,T)": {
+          "Tc_K": 0.00012529391460123557,
+          "Ts_K": 6.26156698851342e-05,
+          "Tbar_K": 0.00010773338198121676
+        }
+      }
+    },
+    "3h": {
+      "thermal_to_moisture": {
+        "h": {
+          "Cc": -0.02399386239721406,
+          "Cs": -0.007207121416767944,
+          "Cbar": -0.01503808953909395
+        },
+        "rho(C)": {
+          "Cc": 0.010734815535095418,
+          "Cs": 0.0037221191481117506,
+          "Cbar": 0.0067745527064522896
+        },
+        "cp(C)": {
+          "Cc": 0.010122334021569698,
+          "Cs": 0.0037993236991328743,
+          "Cbar": 0.0065139748687481945
+        },
+        "k(C)": {
+          "Cc": -0.0026084203544843847,
+          "Cs": 1.3218556695722372e-05,
+          "Cbar": -0.0011107502898990316
+        }
+      },
+      "moisture_to_temperature": {
+        "h_m": {
+          "Tc_K": 0.00017464112970707024,
+          "Ts_K": 0.00014421416239200093,
+          "Tbar_K": 0.00015781863382470837
+        },
+        "D(C,T)": {
+          "Tc_K": 3.362689070174006e-05,
+          "Ts_K": 1.8778496471410165e-05,
+          "Tbar_K": 2.6641084945642677e-05
+        }
+      }
+    }
+  },
+  "largest_cross_effect_t2m": {
+    "1h": {
+      "factor": "h",
+      "S": -0.004597881364838687
+    },
+    "3h": {
+      "factor": "h",
+      "S": -0.01503808953909395
+    }
+  },
+  "largest_cross_effect_m2t": {
+    "1h": {
+      "factor": "h_m",
+      "S": 0.0007040806565804736
+    },
+    "3h": {
+      "factor": "h_m",
+      "S": 0.00017464112970707024
+    }
+  },
+  "solver_health": {
+    "baseline": {
+      "elapsed_seconds": 33.62881480000215,
+      "runtime_seconds": 33.72287959998357,
+      "mean_picard_iter": 2.573425925925926,
+      "max_picard_iter": 3,
+      "failed_attempts": 0,
+      "halving_events": 0,
+      "T_min_K": 301.1499999999988,
+      "C_min": 1.0081233733930302,
+      "finite_check": true
+    },
+    "all_cases_healthy": true,
+    "cases": {
+      "h_0.8": {
+        "elapsed_seconds": 31.953247500001453,
+        "runtime_seconds": 32.01844919999712,
+        "mean_picard_iter": 2.5701388888888888,
+        "max_picard_iter": 3,
+        "failed_attempts": 0,
+        "halving_events": 0,
+        "T_min_K": 301.14999999999924,
+        "C_min": 1.0096394133187903,
+        "finite_check": true
+      },
+      "h_1.2": {
+        "elapsed_seconds": 34.612106199987466,
+        "runtime_seconds": 34.679166500020074,
+        "mean_picard_iter": 2.5669791666666666,
+        "max_picard_iter": 3,
+        "failed_attempts": 0,
+        "halving_events": 0,
+        "T_min_K": 301.1499999999994,
+        "C_min": 1.0067331462967402,
+        "finite_check": true
+      },
+      "h_m_0.8": {
+        "elapsed_seconds": 32.21968310000375,
+        "runtime_seconds": 32.26893990000826,
+        "mean_picard_iter": 2.5510069444444445,
+        "max_picard_iter": 3,
+        "failed_attempts": 0,
+        "halving_events": 0,
+        "T_min_K": 301.14999999999924,
+        "C_min": 1.177494328102357,
+        "finite_check": true
+      },
+      "h_m_1.2": {
+        "elapsed_seconds": 34.540275699982885,
+        "runtime_seconds": 34.588398699997924,
+        "mean_picard_iter": 2.6016550925925928,
+        "max_picard_iter": 3,
+        "failed_attempts": 0,
+        "halving_events": 0,
+        "T_min_K": 301.1499999999994,
+        "C_min": 0.8736703181841953,
+        "finite_check": true
+      },
+      "rho(C)_0.8": {
+        "elapsed_seconds": 33.5291956999863,
+        "runtime_seconds": 33.58315120000043,
+        "mean_picard_iter": 2.558854166666667,
+        "max_picard_iter": 3,
+        "failed_attempts": 0,
+        "halving_events": 0,
+        "T_min_K": 301.14999999999884,
+        "C_min": 1.0063180717801894,
+        "finite_check": true
+      },
+      "rho(C)_1.2": {
+        "elapsed_seconds": 37.78740860000835,
+        "runtime_seconds": 37.90333890001057,
+        "mean_picard_iter": 2.570636574074074,
+        "max_picard_iter": 3,
+        "failed_attempts": 0,
+        "halving_events": 0,
+        "T_min_K": 301.1499999999987,
+        "C_min": 1.0078190139048955,
+        "finite_check": true
+      },
+      "cp(C)_0.8": {
+        "elapsed_seconds": 150.38709460000973,
+        "runtime_seconds": 150.53953979999642,
+        "mean_picard_iter": 2.5579976851851853,
+        "max_picard_iter": 3,
+        "failed_attempts": 0,
+        "halving_events": 0,
+        "T_min_K": 301.149999999999,
+        "C_min": 1.0059672782320068,
+        "finite_check": true
+      },
+      "cp(C)_1.2": {
+        "elapsed_seconds": 78.41198040000745,
+        "runtime_seconds": 78.49286130000837,
+        "mean_picard_iter": 2.5670949074074074,
+        "max_picard_iter": 3,
+        "failed_attempts": 0,
+        "halving_events": 0,
+        "T_min_K": 301.1499999999994,
+        "C_min": 1.0074993530416796,
+        "finite_check": true
+      },
+      "k(C)_0.8": {
+        "elapsed_seconds": 38.934318399988115,
+        "runtime_seconds": 39.008853500010446,
+        "mean_picard_iter": 2.5702083333333334,
+        "max_picard_iter": 3,
+        "failed_attempts": 0,
+        "halving_events": 0,
+        "T_min_K": 301.14999999999867,
+        "C_min": 1.0074978189486916,
+        "finite_check": true
+      },
+      "k(C)_1.2": {
+        "elapsed_seconds": 50.84837069999776,
+        "runtime_seconds": 50.97883070001262,
+        "mean_picard_iter": 2.567800925925926,
+        "max_picard_iter": 3,
+        "failed_attempts": 0,
+        "halving_events": 0,
+        "T_min_K": 301.1499999999993,
+        "C_min": 1.0075031493230786,
+        "finite_check": true
+      },
+      "D(C,T)_0.8": {
+        "elapsed_seconds": 152.32866169998306,
+        "runtime_seconds": 152.44958300000872,
+        "mean_picard_iter": 2.574965277777778,
+        "max_picard_iter": 3,
+        "failed_attempts": 0,
+        "halving_events": 0,
+        "T_min_K": 301.14999999999907,
+        "C_min": 0.9734694995116859,
+        "finite_check": true
+      },
+      "D(C,T)_1.2": {
+        "elapsed_seconds": 140.70810299998266,
+        "runtime_seconds": 140.76027979998617,
+        "mean_picard_iter": 2.568449074074074,
+        "max_picard_iter": 3,
+        "failed_attempts": 0,
+        "halving_events": 0,
+        "T_min_K": 301.14999999999935,
+        "C_min": 1.0018074175976635,
+        "finite_check": true
+      }
+    }
+  },
+  "interpretation_notes": ""
+}

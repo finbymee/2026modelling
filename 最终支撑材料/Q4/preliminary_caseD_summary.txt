@@ -1,0 +1,54 @@
+PRELIMINARY CASE D SUMMARY (moving R(t) + Appendix 4, N=800, diagnostic only)
+============================================================================
+A. preliminary t_d,Q4 = 183927.86133 s = 51.09107 h = 2.1288 d
+B. Delta vs Q3 (preliminary) = -6.38241 h (-0.27 d)
+C. threshold bracket = [183927.851562, 183927.861328] s, width 0.009766 s, M_left=0.1500000022, M_right=0.1499999972
+D. controlling location = 0.0 m (center)
+E. R at drying completion = 1.2000 cm
+----------------------------------------------------------------------------
+F. representative moisture snapshots (fixed physical positions):
+   t(h)      R(cm)   C(0cm)   C(0.5cm) C(1.0cm) C(surface)
+   6.0       1.374   1.71959  1.53774  1.02261  0.42070
+   12.0      1.248   0.73767  0.65463  0.40832  0.16696
+   18.0      1.214   0.40874  0.36865  0.23974  0.08919
+   24.0      1.204   0.28511  0.26106  0.17899  0.06734
+   30.0      1.201   0.22632  0.20938  0.14927  0.05949
+   36.0      1.2     0.19282  0.17966  0.13166  0.05597
+   42.0      1.2     0.17124  0.16037  0.11998  0.05411
+   48.0      1.2     0.15615  0.14681  0.11156  0.05301
+   51.091073 1.2     0.15000  0.14126  0.10807  0.05262
+----------------------------------------------------------------------------
+G. state ranges: T [301.150000, 323.200088] K, C [0.05261995, 2.55000000]
+   rho [764.736, 989.500], cp [1957.477, 3394.366], k [0.129998, 0.263662], D [9.398e-12, 2.477e-09]
+H. Picard: mean 3.4148 / max 4 / failed 0 / halvings 0 / steps 46266
+I. Robin residuals: heat 8.811e-09 @6080.0 s, moisture 5.391e-16 @261.5 s
+J. 72-h radius hold-last rule triggered: False
+K. knot (1800 s) check: max |2nd diff| at knots vs LOCAL background: M ratio = 1.044 (overall max |2nd diff| 1.098e-06 @183925.0 s), I ratio = 1.825 (overall max 5.738e-04 @600.0 s)
+   M micro-increases: n=2188, max=1.066e-14, all at knots=False; I micro-increases: n=0, max=0.000e+00, all at knots=True
+L. runtime = 72.74 s
+----------------------------------------------------------------------------
+D4/D3 and Lambda = (D4/D3)*(R0/R)^2 at representative actual states:
+   label                 C        T(K)      R(cm)   D4/D3    (R0/R)^2  Lambda
+   initial               2.55000  301.1500  2.0000  0.18560  1.0000    0.18560
+   6h center             1.71959  323.1500  1.3740  0.19095  2.1188    0.40458
+   6h surface            0.42070  323.1500  1.3740  0.24997  2.1188    0.52963
+   24h center            0.28511  323.1500  1.2040  0.29616  2.7594    0.81720
+   24h surface           0.06734  323.1500  1.2040  1.62361  2.7594    4.48012
+   near-drying center    0.15000  323.1500  1.2000  0.47570  2.7778    1.32139
+   near-drying surface   0.05262  323.1500  1.2000  3.02726  2.7778    8.40905
+----------------------------------------------------------------------------
+sanity answers:
+   1_td_below_or_above_72h = below
+   2_hold_last_rule_activated = False
+   3_max_location_eventually_center = True
+   3b_center_controls_since_h = 1.736111111111111e-05
+   3c_argmax_at_center_fraction_nonplateau = 1.0
+   4_M_decreases_smoothly = {'n_micro_increases': 2188, 'max_increase': 1.0658141036401503e-14, 'all_at_radius_knots': False, 'localized_top10': [{'t_s': 605.0, 'increase': 1.0658141036401503e-14, 'at_knot': False}, {'t_s': 610.0, 'increase': 3.1086244689504383e-15, 'at_knot': False}, {'t_s': 845.0, 'increase': 2.220446049250313e-15, 'at_knot': False}, {'t_s': 655.0, 'increase': 1.7763568394002505e-15, 'at_knot': False}, {'t_s': 1030.0, 'increase': 1.7763568394002505e-15, 'at_knot': False}, {'t_s': 1070.0, 'increase': 1.7763568394002505e-15, 'at_knot': False}, {'t_s': 1225.0, 'increase': 1.7763568394002505e-15, 'at_knot': False}, {'t_s': 1240.0, 'increase': 1.7763568394002505e-15, 'at_knot': False}, {'t_s': 1530.0, 'increase': 1.7763568394002505e-15, 'at_knot': False}, {'t_s': 1745.0, 'increase': 1.7763568394002505e-15, 'at_knot': False}]}
+   5_I_generally_decreases = {'n_micro_increases': 0, 'max_increase': 0.0, 'all_at_radius_knots': True, 'localized_top10': []}
+   6_any_invalid_states = False
+   7_picard_failures_or_halvings = False
+   8_knot_anomaly_M = {'knots_checked': 102, 'max_ratio_to_local_background': 1.0438054846215499, 'worst_knot': {'knot_s': 19800.0, 'sd_at_knot': 3.0585435739638456e-08, 'local_median': 2.9301853832208735e-08, 'ratio_to_local': 1.0438054846215499}, 'overall_max_second_difference': 1.0983380018259048e-06, 'overall_max_second_difference_time_s': 183925.0}
+   8_knot_anomaly_I = {'knots_checked': 102, 'max_ratio_to_local_background': 1.8254329115003753, 'worst_knot': {'knot_s': 14400.0, 'sd_at_knot': 1.0009577855463192e-07, 'local_median': 5.4833994678205045e-08, 'ratio_to_local': 1.8254329115003753}, 'overall_max_second_difference': 0.0005738329647306806, 'overall_max_second_difference_time_s': 600.0}
+============================================================================
+NOTE: preliminary diagnostic run only; NOT final Q4 production config,
+NOT a convergence study, NOT submission result4.xlsx.

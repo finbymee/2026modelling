@@ -1,0 +1,23 @@
+{
+  "tolerance_relative": 1e-12,
+  "n_configurations": 64,
+  "geometry_identity": {
+    "max_abs": 2.7284841053187847e-12,
+    "max_rel": 3.744651586400195e-13
+  },
+  "max_abs_matrix_difference": 7.77436071075499e-09,
+  "max_rel_matrix_difference": 2.948048873802231e-13,
+  "max_rhs_difference": {
+    "abs": 1.229636836796999e-09,
+    "rel": 1.8763985674186244e-13
+  },
+  "one_step_T_difference": {
+    "abs": 5.354650056688115e-11,
+    "rel": 1.6998779157009757e-13
+  },
+  "one_step_C_difference": {
+    "abs": 1.0524914273446484e-13,
+    "rel": 5.50332434754531e-14
+  },
+  "passed": true
+}

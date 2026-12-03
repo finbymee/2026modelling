@@ -1,0 +1,35 @@
+{
+  "metric_definition": {
+    "matrix_abs": "max over bands {lower, diagonal, upper} of max|A4_band - A3_band|",
+    "matrix_scale": "max over bands {lower, diagonal, upper} of max|A3_band| (global matrix scale)",
+    "matrix_rel": "matrix_abs / matrix_scale",
+    "tolerance": "matrix_rel <= 1e-12"
+  },
+  "worst_abs_entry": {
+    "config": {
+      "n": 1600,
+      "state": "random-seeded",
+      "dt": 5.0,
+      "scheme": "BE",
+      "equation": "heat"
+    },
+    "band": "diagonal",
+    "row_index": 1168,
+    "abs_difference": 7.77436071075499e-09,
+    "reference_entry_magnitude": 20965.502405751624,
+    "entry_relative_ratio": 3.7081680945657625e-13,
+    "matrix_scale_of_config": 32439.825751651897
+  },
+  "relative_difference_at_worst_abs_config": 2.396548233727521e-13,
+  "recomputed_max_relative_matrix_difference": 2.948048873802231e-13,
+  "max_relative_config": {
+    "n": 1600,
+    "state": "mid-drying",
+    "dt": 5.0,
+    "scheme": "BE",
+    "equation": "moisture"
+  },
+  "tolerance": 1e-12,
+  "consistent": true,
+  "gate1_pass": true
+}

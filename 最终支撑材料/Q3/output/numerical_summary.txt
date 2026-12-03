@@ -1,0 +1,15 @@
+Q3 Numerical Summary
+====================
+N: 1600
+dr: 0.01250000 mm
+Early dt: 0.0625 s until 600.0 s
+Late dt: 5.0 s
+Scheme: bdf2
+Drying time: 206904.531250 s = 57.47348090 h
+M(previous bracket endpoint): 0.1500000016
+M(final): 0.1499999988
+Threshold satisfied: True
+Critical radius: 0.0
+Picard max iterations: 4
+Halving events: 0
+Failed attempts: 0

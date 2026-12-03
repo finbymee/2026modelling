@@ -1,0 +1,842 @@
+% ============================================================
+% 2026 高教社杯数学建模 A题——重构整合版论文
+% 结构原则：统一母模型 + 逐问扩展，避免四问重复建模
+% 编译：XeLaTeX
+% ============================================================
+\documentclass[12pt]{ctexart}
+
+\usepackage[a4paper,left=2.5cm,right=2.5cm,top=2.6cm,bottom=2.4cm]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+\setlength{\parindent}{2em}
+
+\usepackage{amsmath,amssymb,amsfonts,bm,mathrsfs}
+\numberwithin{equation}{section}
+\usepackage{booktabs,multirow,array,longtable,tabularx}
+\usepackage{graphicx,float,subcaption,caption}
+\captionsetup[table]{labelsep=quad,font=small}
+\captionsetup[figure]{labelsep=quad,font=small}
+\renewcommand{\arraystretch}{1.20}
+\usepackage{enumitem}
+\setlist[enumerate]{itemsep=2pt,parsep=2pt,topsep=4pt}
+\setlist[itemize]{itemsep=2pt,parsep=2pt,topsep=4pt}
+\usepackage[colorlinks,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
+
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\unit}[1]{\,\mathrm{#1}}
+\newcommand{\safeimage}[2][0.80\textwidth]{%
+  \IfFileExists{#2}{\includegraphics[width=#1]{#2}}{%
+  \fbox{\parbox{0.78\textwidth}{\centering 图文件 \texttt{\detokenize{#2}} 未置于当前目录；提交前补入。}}}}
+
+\begin{document}
+
+\begin{center}
+{\zihao{-2}\heiti 基于状态相关热湿传递与动态收缩边界的中药材烘干建模}
+\end{center}
+\vspace{0.5em}
+
+\begin{center}{\zihao{4}\heiti 摘\quad 要}\end{center}
+\noindent
+本文针对圆柱形中药材在热风烘房中的升温与失水过程，建立统一的一维径向非稳态传热--传质模型，并在同一有限体积框架下逐步引入状态相关物性、长期干燥终止判据和动态收缩边界。问题一采用附录2给定的基础热物性与含水率相关扩散系数，刻画预热阶段表面先升温、先失水的径向非均匀过程；问题二保持相同控制方程和边界结构，将材料系数升级为附录3的状态相关函数，结果表明3 h时温度场已接近均匀，而水分仍存在明显径向梯度。问题三进一步定义全场最大含水率 $M(t)$，以 $M(t)<0.15$ 为严格烘干完成条件，并采用BDF2长时间积分，得到固定半径模型下烘干时间约为 $57.47$ h。问题四利用附件2实测半径轨迹构造归一化物料坐标，将移动边界映射到固定区间，并采用附录4物性，最终得到烘干时间 $51.09$ h。进一步通过干质量一致性审计、$2\times2$ 双因素归因和Shapley分解发现：几何收缩具有显著加速作用，而附录4物性具有显著减速作用，两者强烈非加和且大幅抵消；局部输运尺度约在33 h由物性抑制主导转向收缩几何增强主导。多层网格、时间步、边界残差及离散守恒检验表明数值结果具有良好稳定性和可重复性。
+
+\vspace{0.6em}
+\noindent\textbf{关键词：} 热湿耦合；有限体积法；BDF2；移动边界；Shapley归因
+
+\newpage
+\tableofcontents
+\newpage
+
+% ============================================================
+\section{问题重述}
+% ============================================================
+
+研究对象为长 $L=25$ cm、初始半径 $R_0=2$ cm 的圆柱形中药材，初始温度为 $28\,^{\circ}\mathrm C$，初始干基含水率为 $2.55$ kg/kg，烘房温度与等效环境水分浓度由附件1给出。四个问题并非相互独立，而是对同一热湿传递过程逐级增加复杂性：
+
+\begin{enumerate}
+    \item \textbf{问题一：} 在预热平衡阶段建立径向温度场和水分场模型，并给出 $0\sim1800$ s 内的时空分布；
+    \item \textbf{问题二：} 将材料参数升级为附录3给出的状态相关经验式，研究前3 h内的升温和失水过程；
+    \item \textbf{问题三：} 在问题二模型基础上延长计算时间，确定药材内部所有位置含水率均低于 $0.15$ kg/kg 所需的烘干时间；
+    \item \textbf{问题四：} 进一步考虑附件2给出的半径收缩轨迹，并采用附录4物性，重新确定动态收缩条件下的烘干时间及水分分布。
+\end{enumerate}
+
+因此，本文采用“统一母模型--逐级扩展”的结构：问题一至问题三共享固定半径圆柱径向PDE和数值框架，问题四仅在几何映射和物性关系上作必要扩展。
+
+% ============================================================
+\section{问题分析}
+% ============================================================
+
+\subsection{径向传热传质机理与模型维度}
+
+药材长径比为 $L/R_0=12.5$，题目输出均按“到中心轴的距离”给出，且未提供端面专用换热、传质参数，因此以圆柱主体区域为研究对象，采用一维径向模型 $T=T(r,t)$、$C=C(r,t)$。该简化忽略端部附近的二维效应，但与题目数据结构和输出要求一致。
+
+预热阶段不能采用集中参数模型。以问题一热物性为例，热Biot数为
+\begin{equation}
+Bi_h=\frac{hR_0}{k}
+=\frac{25\times0.02}{0.36}
+\approx1.39>0.1,
+\end{equation}
+说明内部导热阻力不可忽略。初始状态下等效传质Biot数
+\begin{equation}
+Bi_m(C_0)=\frac{h_mR_0}{D_1(C_0)}\approx3.24,
+\end{equation}
+同样表明水分场不能视为空间均匀，因此需要保留径向分布PDE。
+
+\subsection{状态相关物性与长期干燥}
+
+问题一中的热物性取常数，而水分扩散系数随含水率变化；问题二将 $\rho,c_p,k$ 升级为 $C$ 的函数，并令 $D=D(C,T)$，使温度场与水分场通过材料系数形成状态相关耦合。附件1完整覆盖问题二的 $0\sim10800$ s 时间窗，因此无需外推环境边界。
+
+问题三不再重新建立PDE，而是把问题二模型延长到数十小时，并新增“烘干完成”事件。由于 $D(C,T)$ 在低含水率阶段明显减小，后期干燥呈长尾特征；同时附件1只覆盖前4 h，需要对后续环境条件建立准稳态边界。
+
+\subsection{收缩边界与移动域}
+
+问题四的本质变化是 $R=R_0$ 被实测半径 $R(t)$ 取代。若直接在物理坐标 $r$ 上求解，计算域随时间变化；因此引入归一化物料坐标 $\xi=r/R(t)$，将移动区间 $[0,R(t)]$ 映射到固定区间 $[0,1]$。在均匀径向材料收缩假设下，网格运动与材料对流在物质导数中相互抵消，最终得到带 $1/R(t)^2$ 内部扩散尺度和 $1/R(t)$ Robin表面尺度的固定域方程。
+
+% ============================================================
+\section{模型假设}
+% ============================================================
+
+为保证模型在题目给定信息下闭合，作如下统一假设：
+
+\begin{enumerate}
+    \item \textbf{圆柱径向对称。} 药材主体视为均匀、各向同性圆柱，温度和含水率只依赖径向位置与时间；端面效应作为模型局限保留讨论。
+    \item \textbf{固定半径与收缩边界分层处理。} 问题一至问题三取 $R=R_0=0.020$ m；问题四使用附件2实测 $R(t)$，并假设轴向长度 $L=0.25$ m 不随时间变化。
+    \item \textbf{傅里叶导热与Fick扩散。} 径向热流与水分通量分别满足傅里叶定律和扩散型Fick关系，材料系数按各问指定经验式更新。
+    \item \textbf{无显式潜热和交叉扩散项。} 真实干燥存在蒸发潜热，但题目未给出汽化潜热、相平衡关系、蒸发质量通量与干固体基准等闭合参数，因此不额外引入无法验证的相变热源项，也不引入Soret/Dufour型交叉项。
+    \item \textbf{环境为外部给定强迫。} $T_\infty(t)$ 和 $C_\infty(t)$ 由附件1给出并分段线性插值，忽略单根药材对烘房整体环境的反馈。
+    \item \textbf{等效水分驱动力。} $C_\infty(t)$ 仅作为Robin传质边界中的等效驱动力变量，不声称其物理定义与药材干基含水率 $C(r,t)$ 完全相同。
+    \item \textbf{长期环境。} 问题三和问题四在 $t>14400$ s 后采用 $T_\infty=323.15$ K、$C_\infty=0.05$ 的准稳态环境，并通过敏感性分析检验其影响。
+\end{enumerate}
+
+% ============================================================
+\section{符号与参数说明}
+% ============================================================
+
+\begin{table}[H]
+\centering
+\caption{主要符号}
+\label{tab:symbols}
+\begin{tabular}{lll}
+\toprule
+符号 & 含义 & 单位 \\
+\midrule
+$r$ & 到圆柱中心轴的径向距离 & m \\
+$R(t)$ & 药材当前半径；问题一至三为常数 $R_0$ & m \\
+$L$ & 药材长度 & m \\
+$t$ & 时间 & s \\
+$T(r,t)$ & 药材内部温度，内部计算使用K & K \\
+$C(r,t)$ & 药材内部干基含水率 & kg/kg \\
+$T_\infty(t)$ & 烘房环境温度 & K或$^{\circ}$C \\
+$C_\infty(t)$ & 等效环境水分驱动力 & kg/kg \\
+$\rho,c_p,k,D$ & 密度、比热容、导热系数、扩散系数 & -- \\
+$h,h_m$ & 对流换热系数、对流传质系数 & W/(m$^2$K), m/s \\
+$M(t)$ & 全场最大含水率 & kg/kg \\
+$t_d$ & 烘干完成时间 & s或h \\
+$\xi$ & 问题四归一化物料坐标 $r/R(t)$ & -- \\
+$X,\Theta$ & 问题四固定域中的含水率和温度 & kg/kg, K \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+统一采用
+\begin{equation}
+h=25\ \mathrm{W/(m^2\,K)},\qquad
+h_m=8\times10^{-7}\ \mathrm{m/s},
+\end{equation}
+各问材料关系如下：
+
+\begin{table}[H]
+\centering
+\caption{四问采用的材料关系}
+\label{tab:properties}
+\scriptsize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{ccccc}
+\toprule
+问题 & $\rho$ / kg m$^{-3}$ & $c_p$ / J kg$^{-1}$K$^{-1}$ & $k$ / W m$^{-1}$K$^{-1}$ & $D$ / m$^2$s$^{-1}$ \\
+\midrule
+Q1 & $820$ & $2600$ & $0.36$ & $7\times10^{-9}\exp(-0.89/C)$ \\
+Q2--Q3 & $650+128C$ & $1450+2736\dfrac{C}{C+1}$ & $0.21+0.38\dfrac{C}{C+1}$ & $2.4\times10^{-3}\exp(-0.45/C)\exp(-3850/T)$ \\
+Q4 & $760+90C$ & $1850+2150\dfrac{C}{C+1}$ & $0.12+0.20\dfrac{C}{C+1}$ & $4.2\times10^{-4}\exp(-0.30/C)\exp(-3850/T)$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+其中所有含 $\exp(-3850/T)$ 的扩散系数均要求 $T$ 使用Kelvin。
+
+% ============================================================
+\section{统一传热--传质模型与数值方法}
+% ============================================================
+
+\subsection{固定半径母模型}
+
+问题一至问题三共享同一圆柱径向控制方程结构：
+\begin{equation}
+\rho(C)c_p(C)\frac{\partial T}{\partial t}
+=
+\frac{1}{r}\frac{\partial}{\partial r}
+\left(rk(C)\frac{\partial T}{\partial r}\right),
+\qquad 0<r<R_0,
+\label{eq:base_heat}
+\end{equation}
+\begin{equation}
+\frac{\partial C}{\partial t}
+=
+\frac{1}{r}\frac{\partial}{\partial r}
+\left(rD(C,T)\frac{\partial C}{\partial r}\right),
+\qquad 0<r<R_0.
+\label{eq:base_moist}
+\end{equation}
+
+式~\eqref{eq:base_heat}--\eqref{eq:base_moist}是统一母模型。问题一只需将 $\rho,c_p,k$ 取常数，并将 $D(C,T)$ 退化为 $D_1(C)$；问题二和问题三采用附录3的状态相关物性。因此，问题二并非重新建立另一套PDE，而是问题一母模型的非线性状态相关扩展；问题三又是问题二在时间尺度和终止事件上的延拓。
+
+\subsection{初始与边界条件}
+
+内部计算统一以Kelvin表示温度，初始条件为
+\begin{equation}
+T(r,0)=301.15\ \mathrm K,
+\qquad
+C(r,0)=2.55\ \mathrm{kg/kg}.
+\end{equation}
+中心轴满足对称条件
+\begin{equation}
+\left.\frac{\partial T}{\partial r}\right|_{r=0}=0,
+\qquad
+\left.\frac{\partial C}{\partial r}\right|_{r=0}=0.
+\end{equation}
+表面采用Robin边界：
+\begin{equation}
+-k(C_s)\left.\frac{\partial T}{\partial r}\right|_{r=R_0}
+=h\,[T_s-T_\infty(t)],
+\label{eq:robin_heat}
+\end{equation}
+\begin{equation}
+-D(C_s,T_s)\left.\frac{\partial C}{\partial r}\right|_{r=R_0}
+=h_m\,[C_s-C_\infty(t)].
+\label{eq:robin_moist}
+\end{equation}
+问题一中只需将 $k(C_s)$ 和 $D(C_s,T_s)$ 分别替换为 $k$ 与 $D_1(C_s)$。
+
+\subsection{节点中心有限体积离散}
+
+将 $[0,R_0]$ 划分为 $N$ 个区间，节点为 $r_i=i\Delta r$。单位轴向长度下，节点控制体体积和界面面积分别为
+\begin{equation}
+V_i=\pi\left(r_{i+1/2}^2-r_{i-1/2}^2\right),
+\qquad
+A_{i+1/2}=2\pi r_{i+1/2},
+\end{equation}
+中心控制体取 $V_0=\pi r_{1/2}^2$，且 $A_{-1/2}=0$，从而中心零通量条件自然满足而无需直接处理 $1/r$ 奇异项。
+
+对一般形式
+\begin{equation}
+a\,u_t=\frac{1}{r}\frac{\partial}{\partial r}
+\left(r\kappa u_r\right),
+\end{equation}
+在第 $m$ 次Picard迭代中采用
+\begin{equation}
+a_i^{(m)}V_i\,\mathcal D_t u_i^{n+1}
+=
+G_{i+1/2}^{(m)}(u_{i+1}^{n+1}-u_i^{n+1})
++G_{i-1/2}^{(m)}(u_{i-1}^{n+1}-u_i^{n+1}),
+\label{eq:fvm_general}
+\end{equation}
+其中
+\begin{equation}
+G_{i+1/2}^{(m)}
+=\frac{A_{i+1/2}\kappa_{i+1/2}^{(m)}}{\Delta r}.
+\end{equation}
+热方程取 $a_i^{(m)}=\rho(C_i^{(m)})c_p(C_i^{(m)})$、$\kappa=k$，水分方程取 $a=1$、$\kappa=D$。注意储存项采用 $a_i^{(m)}V_i\,\mathcal D_tT_i$，而不是对 $\rho c_pT$ 整体求时间导数。
+
+表面Robin条件直接写成控制体外表面通量，例如热量项为
+\begin{equation}
+Q_R^{(T)}=A_Rh\,[T_\infty-T_N],
+\end{equation}
+水分项为
+\begin{equation}
+Q_R^{(C)}=A_Rh_m\,[C_\infty-C_N].
+\end{equation}
+离散后均形成三对角线性系统。
+
+\subsection{Picard非线性迭代}
+
+问题一只有 $D_1(C)$ 引起水分方程非线性；问题二至问题四中热湿两场均通过材料函数耦合。对问题二至问题四，在每个时间层的第 $m$ 次迭代中，按同一迭代层状态计算
+\begin{equation}
+a_i^{(m)}=\rho(C_i^{(m)})c_p(C_i^{(m)}),
+\end{equation}
+\begin{equation}
+k_{i+1/2}^{(m)}
+=k\!\left(\frac{C_i^{(m)}+C_{i+1}^{(m)}}{2}\right),
+\end{equation}
+\begin{equation}
+D_{i+1/2}^{(m)}
+=D\!\left(
+\frac{C_i^{(m)}+C_{i+1}^{(m)}}{2},
+\frac{T_i^{(m)}+T_{i+1}^{(m)}}{2}
+\right),
+\end{equation}
+再分别求解热方程和水分方程，属于Jacobi型Picard更新。问题二及以后采用
+\begin{equation}
+\|T^{(m+1)}-T^{(m)}\|_\infty\le10^{-7}\ \mathrm K,
+\qquad
+\|C^{(m+1)}-C^{(m)}\|_\infty\le10^{-8}\ \mathrm{kg/kg}
+\end{equation}
+作为收敛准则；若迭代失败或出现非有限状态，则拒绝当前时间步并回退细分。
+
+\subsection{时间积分与各问生产配置}
+
+问题一、问题二采用Backward Euler：
+\begin{equation}
+\mathcal D_tu^{n+1}=\frac{u^{n+1}-u^n}{\Delta t}.
+\end{equation}
+长时间的第三、第四问主要采用BDF2。对变步长 $\omega_n=\Delta t_n/\Delta t_{n-1}$，时间导数写为
+\begin{equation}
+\mathcal D_tu^{n+1}
+=
+\frac{1}{\Delta t_n}
+\left[
+\frac{1+2\omega_n}{1+\omega_n}u^{n+1}
+-(1+\omega_n)u^n
++\frac{\omega_n^2}{1+\omega_n}u^{n-1}
+\right].
+\label{eq:bdf2}
+\end{equation}
+当 $\omega_n=1$ 时即为标准二阶BDF2。首步采用BE启动。
+
+各问正式配置汇总于表~\ref{tab:configs}。
+
+\begin{table}[H]
+\centering
+\caption{各问正式数值配置}
+\label{tab:configs}
+\begin{tabularx}{\textwidth}{cXX}
+\toprule
+问题 & 空间配置 & 时间配置 \\
+\midrule
+Q1 & $\Delta r=0.25$ mm & BE，$\Delta t=0.25$ s \\
+Q2 & $\Delta r=0.0625$ mm & BE，$\Delta t=0.125$ s \\
+Q3 & $N=1600$，$\Delta r=0.0125$ mm & BDF2；$t<600$ s取0.0625 s，之后5 s \\
+Q4 & $N=1600$，$\Delta\xi=1/1600$ & BDF2；$t<600$ s取0.0625 s，600 s处BE重启，之后10 s \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ============================================================
+\section{问题一与问题二：短时烘干过程}
+% ============================================================
+
+\subsection{问题一：预热阶段温度与水分分布}
+
+问题一是统一母模型在基础物性下的特例。完整结果写入 \texttt{result1.xlsx}，论文所需典型值如下。
+
+\begin{table}[H]
+\centering
+\caption{问题一：30分钟内药材温度（$^{\circ}$C）}
+\label{tab:q1_temp}
+\begin{tabular}{cccccc}
+\toprule
+$t$/s & 0 cm & 0.5 cm & 1.0 cm & 1.5 cm & 2.0 cm \\
+\midrule
+100  & 28.0001 & 28.0004 & 28.0041 & 28.0328 & 28.1801 \\
+300  & 28.0410 & 28.0637 & 28.1516 & 28.3683 & 28.8490 \\
+600  & 28.4538 & 28.5364 & 28.8043 & 29.3162 & 30.1654 \\
+900  & 29.3248 & 29.4587 & 29.8758 & 30.6164 & 31.7306 \\
+1200 & 30.5432 & 30.7102 & 31.2227 & 32.1129 & 33.4278 \\
+1500 & 31.9961 & 32.1871 & 32.7664 & 33.7465 & 35.1204 \\
+1800 & 33.5756 & 33.7723 & 34.3644 & 35.3624 & 36.7857 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{问题一：30分钟内药材水分浓度（kg/kg）}
+\label{tab:q1_moist}
+\begin{tabular}{cccccc}
+\toprule
+$t$/s & 0 cm & 0.5 cm & 1.0 cm & 1.5 cm & 2.0 cm \\
+\midrule
+100  & 2.5500 & 2.5500 & 2.5500 & 2.5500 & 2.2490 \\
+300  & 2.5500 & 2.5500 & 2.5500 & 2.5492 & 2.0517 \\
+600  & 2.5500 & 2.5500 & 2.5500 & 2.5352 & 1.8775 \\
+900  & 2.5500 & 2.5500 & 2.5497 & 2.5045 & 1.7551 \\
+1200 & 2.5500 & 2.5500 & 2.5482 & 2.4646 & 1.6588 \\
+1500 & 2.5500 & 2.5499 & 2.5445 & 2.4206 & 1.5789 \\
+1800 & 2.5500 & 2.5497 & 2.5382 & 2.3755 & 1.5104 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+结果显示预热阶段表面升温和失水显著快于核心。1800 s时中心与表面温度分别为 $33.5756\,^{\circ}\mathrm C$ 和 $36.7857\,^{\circ}\mathrm C$，而中心水分几乎保持初值，表面已降至1.5104 kg/kg。该现象与 $Bi_h=O(1)$、$Bi_m>1$ 所指示的内部传热传质阻力一致。
+
+\subsection{问题二：状态相关物性下的前三小时过程}
+
+问题二保持式~\eqref{eq:base_heat}--\eqref{eq:robin_moist}的结构，仅将材料关系替换为附录3。完整结果写入 \texttt{result2.xlsx}。
+
+\begin{table}[H]
+\centering
+\caption{问题二：3小时内药材温度（$^{\circ}$C）}
+\label{tab:q2_temp}
+\begin{tabular}{cccccc}
+\toprule
+$t$/h & 0 cm & 0.5 cm & 1.0 cm & 1.5 cm & 2.0 cm \\
+\midrule
+0.5 & 32.1894 & 32.3823 & 32.9661 & 33.9609 & 35.4131 \\
+1.0 & 40.3816 & 40.5536 & 41.0605 & 41.8782 & 42.9976 \\
+1.5 & 45.8467 & 45.9347 & 46.1929 & 46.6050 & 47.1400 \\
+2.0 & 48.4502 & 48.4880 & 48.5984 & 48.7735 & 49.0033 \\
+2.5 & 49.4669 & 49.4792 & 49.5136 & 49.5653 & 49.6609 \\
+3.0 & 49.8495 & 49.8553 & 49.8746 & 49.9101 & 49.9664 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{问题二：3小时内药材水分浓度（kg/kg）}
+\label{tab:q2_moist}
+\begin{tabular}{cccccc}
+\toprule
+$t$/h & 0 cm & 0.5 cm & 1.0 cm & 1.5 cm & 2.0 cm \\
+\midrule
+0.5 & 2.5499 & 2.5489 & 2.5256 & 2.3257 & 1.6486 \\
+1.0 & 2.5257 & 2.4948 & 2.3578 & 2.0230 & 1.4711 \\
+1.5 & 2.3861 & 2.3256 & 2.1344 & 1.8020 & 1.3476 \\
+2.0 & 2.1708 & 2.1084 & 1.9236 & 1.6259 & 1.2311 \\
+2.5 & 1.9566 & 1.9006 & 1.7360 & 1.4720 & 1.1166 \\
+3.0 & 1.7662 & 1.7165 & 1.5702 & 1.3333 & 1.0081 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+0.5 h时表面温度已明显高于中心，表面水分也率先下降。至3 h，中心和表面温度分别约为 $49.85\,^{\circ}\mathrm C$ 和 $49.97\,^{\circ}\mathrm C$，径向温差仅约 $0.12\,^{\circ}\mathrm C$；但中心与表面含水率仍分别为1.7662和1.0081 kg/kg，说明热场已接近平衡，而内部水分扩散仍是后续干燥的主要限制环节。计算过程中 $k$ 约在 $0.40\sim0.48$ W/(m$\cdot$K) 间变化，$D$ 约在 $5.5\times10^{-9}\sim1.25\times10^{-8}$ m$^2$/s 间变化，表明状态相关物性不可忽略。
+
+\subsection{问题一与问题二的统一认识}
+
+两问的控制方程、初边值结构和FVM框架完全一致，其差异仅体现在材料闭合和时间尺度上。问题一说明短时间内表面层最先响应，问题二进一步表明温度场的特征时间远短于水分场：升温过程在数小时内趋于平衡，而水分梯度长期存在。因此，后续问题无需重新建立PDE，只需在问题二模型上增加长期边界、终止事件和收缩几何。
+
+% ============================================================
+\section{问题三：长期烘干与完成时间}
+% ============================================================
+
+\subsection{烘干完成判据与长期环境}
+
+定义全场最大含水率
+\begin{equation}
+M(t)=\max_{0\le r\le R_0}C(r,t),
+\end{equation}
+烘干完成时间为
+\begin{equation}
+t_d=\inf\{t>0:M(t)<0.15\}.
+\label{eq:q3_td}
+\end{equation}
+该定义直接对应题目“各处均低于0.15 kg/kg”的要求，不能以平均含水率或表面含水率替代。
+
+在 $0\le t\le14400$ s 内继续使用附件1分段线性插值；之后采用
+\begin{equation}
+T_\infty=323.15\ \mathrm K,
+\qquad
+C_\infty=0.05.
+\end{equation}
+附件1最后一小时平均值约为 $49.9989\,^{\circ}\mathrm C$ 和0.04999 kg/kg，与上述基准边界高度接近。
+
+\subsection{烘干时间与水分分布}
+
+采用表~\ref{tab:configs}中的Q3配置，事件检测得到
+\begin{equation}
+t_d=206904.53125\ \mathrm s
+=57.47348090\ \mathrm h
+\approx2.39\ \mathrm d.
+\end{equation}
+终止区间满足
+\begin{equation}
+M(t_a)=0.1500000016\ge0.15,
+\qquad
+M(t_d)=0.1499999988<0.15,
+\end{equation}
+最终控制位置为中心 $r=0$。
+
+\begin{table}[H]
+\centering
+\caption{问题三：长期烘干过程的水分浓度（kg/kg）}
+\label{tab:q3_table}
+\begin{tabular}{cccccc}
+\toprule
+时间/h & 0 cm & 0.5 cm & 1.0 cm & 1.5 cm & 2.0 cm \\
+\midrule
+6  & 1.0170 & 0.9881 & 0.9015 & 0.7550 & 0.5328 \\
+12 & 0.4561 & 0.4432 & 0.4031 & 0.3297 & 0.1642 \\
+18 & 0.2988 & 0.2915 & 0.2687 & 0.2253 & 0.0845 \\
+24 & 0.2378 & 0.2327 & 0.2167 & 0.1855 & 0.0665 \\
+30 & 0.2058 & 0.2018 & 0.1892 & 0.1641 & 0.0598 \\
+36 & 0.1859 & 0.1825 & 0.1718 & 0.1504 & 0.0566 \\
+42 & 0.1721 & 0.1691 & 0.1597 & 0.1407 & 0.0549 \\
+48 & 0.1618 & 0.1592 & 0.1507 & 0.1334 & 0.0537 \\
+54 & 0.1539 & 0.1514 & 0.1436 & 0.1277 & 0.0530 \\
+\midrule
+烘干结束（57.47 h） & 0.1500 & 0.1477 & 0.1402 & 0.1249 & 0.0527 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+结果呈现明显的由表及里的干燥过程：早期表面迅速失水，中期水分梯度向内部传播，24 h以后中心含水率下降显著放缓。低含水率使 $\exp(-0.45/C)$ 项显著抑制扩散系数，因此后期内部扩散阻力形成长尾，并最终由中心控制完成时间。
+
+\subsection{长期环境敏感性}
+
+\begin{table}[H]
+\centering
+\caption{问题三长期环境条件对烘干时间的影响}
+\label{tab:q3_sens}
+\begin{tabular}{lcc}
+\toprule
+长期边界情景 & $t_d$/h & 相对基准变化/h \\
+\midrule
+基准：50 $^{\circ}$C，$C_\infty=0.05$ & 57.4735 & -- \\
+附件1最后一小时平均 & 57.4752 & $+0.0017$ \\
+49 $^{\circ}$C，$C_\infty=0.05$ & 59.3408 & $+1.8673$ \\
+51 $^{\circ}$C，$C_\infty=0.05$ & 55.6878 & $-1.7856$ \\
+50 $^{\circ}$C，$C_\infty=0.045$ & 57.3837 & $-0.0898$ \\
+50 $^{\circ}$C，$C_\infty=0.055$ & 57.5830 & $+0.1095$ \\
+300 s平滑过渡 & 57.4734 & $-0.0001$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+与附件尾段平均环境相比，基准结果仅相差约6 s；而长期温度改变 $\pm1\,^{\circ}\mathrm C$ 会使烘干时间改变约 $1.8\sim1.9$ h，明显大于数值离散误差。因此问题三的主要模型不确定性来自长期温度假设，而非时间步或网格误差。
+
+% ============================================================
+\section{问题四：动态收缩边界下的烘干模型}
+% ============================================================
+
+\subsection{移动边界坐标变换}
+
+令
+\begin{equation}
+\xi=\frac{r}{R(t)},
+\qquad
+X(\xi,t)=C(\xi R(t),t),
+\qquad
+\Theta(\xi,t)=T(\xi R(t),t).
+\end{equation}
+假设材料点保持其归一化径向位置，即
+\begin{equation}
+r=\xi R(t),
+\qquad
+v_r=\frac{\dot R}{R}r.
+\end{equation}
+从物质导数形式出发，网格运动项与材料对流项在该坐标变换下抵消，因此不额外加入 $\dot R$ 项。固定域控制方程为
+\begin{equation}
+\rho_4(X)c_{p,4}(X)\frac{\partial\Theta}{\partial t}
+=
+\frac{1}{R(t)^2\xi}
+\frac{\partial}{\partial\xi}
+\left[
+\xi k_4(X)\frac{\partial\Theta}{\partial\xi}
+\right],
+\label{eq:q4_heat}
+\end{equation}
+\begin{equation}
+\frac{\partial X}{\partial t}
+=
+\frac{1}{R(t)^2\xi}
+\frac{\partial}{\partial\xi}
+\left[
+\xi D_4(X,\Theta)\frac{\partial X}{\partial\xi}
+\right].
+\label{eq:q4_moist}
+\end{equation}
+中心满足
+\begin{equation}
+\Theta_\xi(0,t)=0,
+\qquad
+X_\xi(0,t)=0,
+\end{equation}
+表面Robin条件变为
+\begin{equation}
+-\frac{k_4(X_s)}{R(t)}\Theta_\xi(1,t)
+=h[\Theta_s-T_\infty(t)],
+\end{equation}
+\begin{equation}
+-\frac{D_4(X_s,\Theta_s)}{R(t)}X_\xi(1,t)
+=h_m[X_s-C_\infty(t)].
+\end{equation}
+因此半径收缩对内部扩散尺度体现为 $1/R(t)^2$，对表面传递尺度体现为 $1/R(t)$。附件2的 $R(t)$ 在 $0\sim72$ h内采用分段线性插值；由于最终 $t_d<72$ h，不需要半径外推。
+
+在归一化坐标上的节点中心FVM满足
+\begin{equation}
+V_i^{\xi}\frac{\dd X_i}{\dd t}
+=
+\frac{1}{R(t)^2}
+\left[
+\xi D X_\xi
+\right]_{i-1/2}^{i+1/2},
+\end{equation}
+其中 $V_i^{\xi}=\int_{\mathrm{cell}}\xi\,\dd\xi$；表面水分通量对应
+\begin{equation}
+q_s^{(C)}=-\frac{h_m}{R(t)}(X_s-C_\infty),
+\end{equation}
+从而离散形式与连续方程中的几何尺度完全一致。
+
+\subsection{正式烘干时间与水分分布}
+
+定义
+\begin{equation}
+M_4(t)=\max_{\xi\in[0,1]}X(\xi,t),
+\qquad
+t_{d,4}=\inf\{t:M_4(t)<0.15\}.
+\end{equation}
+正式生产解为
+\begin{equation}
+\boxed{
+t_{d,4}=183926.50391\ \mathrm s
+=51.090696\ \mathrm h
+\approx2.128779\ \mathrm d
+}.
+\end{equation}
+阈值区间为 $[183926.494141,183926.503906]$ s，临界位置位于中心，且
+\begin{equation}
+R(t_{d,4})=1.2000\ \mathrm{cm}.
+\end{equation}
+
+\begin{table}[H]
+\centering
+\caption{问题四典型时刻的水分分布（正式生产解）}
+\label{tab:q4_table}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{cccccc}
+\toprule
+时间/h & $R(t)$/cm & $C(0\,\mathrm{cm})$ & $C(0.5\,\mathrm{cm})$ & $C(1.0\,\mathrm{cm})$ & $C_s$ \\
+\midrule
+6.0000  & 1.3740 & 1.7196 & 1.5377 & 1.0226 & 0.4207 \\
+12.0000 & 1.2480 & 0.7377 & 0.6546 & 0.4083 & 0.1670 \\
+18.0000 & 1.2140 & 0.4087 & 0.3686 & 0.2397 & 0.0892 \\
+24.0000 & 1.2040 & 0.2851 & 0.2611 & 0.1790 & 0.0673 \\
+30.0000 & 1.2010 & 0.2263 & 0.2094 & 0.1493 & 0.0595 \\
+36.0000 & 1.2000 & 0.1928 & 0.1797 & 0.1317 & 0.0560 \\
+42.0000 & 1.2000 & 0.1712 & 0.1604 & 0.1200 & 0.0541 \\
+48.0000 & 1.2000 & 0.1561 & 0.1468 & 0.1116 & 0.0530 \\
+烘干结束 & 1.2000 & 0.1500 & 0.1413 & 0.1081 & 0.0526 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+表面含水率在12--18 h之间率先低于0.15，而同期中心仍分别为0.7377和0.4087 kg/kg；随后中心持续保持为全场最大含水位置，直至51.09 h满足终止条件。
+
+\subsection{实测收缩与密度经验式的一致性}
+
+为检验附件2实测收缩与附录4密度关系是否自洽，在将 $\rho_4(C)$ 解释为当前湿料体密度并假设长度不变的条件下，定义
+\begin{equation}
+g(C)=\frac{\rho_4(C)}{1+C}.
+\end{equation}
+由全局干质量守恒得到理想半径基准
+\begin{equation}
+R_{\mathrm{ideal}}(t)
+=
+R_0\sqrt{
+\frac{g(C_0)}
+{2\int_0^1g(X(\xi,t))\xi\,\dd\xi}
+},
+\end{equation}
+以及一致性指标
+\begin{equation}
+S_{\mathrm{cons}}(t)
+=\left[\frac{R_{\mathrm{obs}}(t)}{R_{\mathrm{ideal}}(t)}\right]^2.
+\end{equation}
+数值上 $S_{\mathrm{cons}}(0)=1$，约6 h时降至最小审计值0.720253，结束时回升至0.890290。此时
+\begin{equation}
+R_{\mathrm{obs}}(t_d)=1.2000\ \mathrm{cm},
+\qquad
+R_{\mathrm{ideal}}(t_d)=1.2718\ \mathrm{cm}.
+\end{equation}
+理论均匀全干极限为 $R_{\mathrm{dry,ideal}}=1.2112$ cm，仍略大于附件2最终实测半径1.198 cm。由此只能说明实测收缩强于该理想密度--干质量关系预测，可能反映组织变形、孔隙重构或经验密度解释与恒定长度假设的局限，不能据此直接证明具体微观机制。
+
+\begin{figure}[H]
+\centering
+\safeimage{q4_radius_consistency_figure.png}
+\caption{实测半径与理想干质量一致性半径比较}
+\label{fig:q4_radius_consistency}
+\end{figure}
+
+\subsection{几何收缩与物性变化的双因素归因}
+
+构造 $2\times2$ 四工况：固定/实测半径与附录3/附录4物性两两组合。
+
+\begin{table}[H]
+\centering
+\caption{问题四四工况及条件边际效应}
+\label{tab:q4_factorial}
+\begin{tabular}{clc}
+\toprule
+工况或效应 & 定义 & $t_d$或$\Delta t_d$/h \\
+\midrule
+A & 固定 $R=2$ cm + 附录3 & 57.473475 \\
+B & 实测 $R(t)$ + 附录3 & 25.243612 \\
+C & 固定 $R=2$ cm + 附录4 & 129.844675 \\
+D & 实测 $R(t)$ + 附录4 & 51.090696 \\
+\midrule
+$B-A$ & 附录3条件下的收缩效应 & $-32.229863$ \\
+$C-A$ & 固定半径下的物性效应 & $+72.371200$ \\
+$D-C$ & 附录4条件下的收缩效应 & $-78.753979$ \\
+$D-B$ & 动态半径下的物性效应 & $+25.847084$ \\
+$D-A$ & 总效应 & $-6.382779$ \\
+交互项 & $t_D-t_B-t_C+t_A$ & $-46.524116$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+大的负交互项表明几何收缩和物性变化高度非加和：收缩在附录4物性下的加速作用远大于在附录3下的作用；反过来，附录4相对于附录3的减速作用在动态收缩条件下被显著削弱。
+
+为消除因素加入顺序的影响，进一步计算两因子Shapley顺序对称分配：
+\begin{equation}
+\varphi_R
+=\frac12[(t_B-t_A)+(t_D-t_C)]
+=-55.491922\ \mathrm h,
+\end{equation}
+\begin{equation}
+\varphi_P
+=\frac12[(t_C-t_A)+(t_D-t_B)]
+=+49.109142\ \mathrm h.
+\end{equation}
+采用未舍入数值时有 $\varphi_R+\varphi_P=t_D-t_A$ 至浮点精度。几何收缩对应大的加速分配，附录4物性对应大的延迟分配，两者抵消后净变化仅为约 $-6.38$ h。
+
+\begin{figure}[H]
+\centering
+\safeimage{q4_shapley_waterfall.png}
+\caption{Shapley顺序对称归因瀑布图}
+\label{fig:q4_shapley}
+\end{figure}
+
+\subsection{动态输运机制：“前慢后快”}
+
+定义局部尺度诊断量
+\begin{equation}
+G_R(t)=\left(\frac{R_0}{R(t)}\right)^2,
+\qquad
+Q_D(t)=\frac{D_4(X_c,\Theta_c)}{D_3(X_c,\Theta_c)},
+\qquad
+\Lambda_c(t)=G_R(t)Q_D(t).
+\end{equation}
+$\Lambda_c=1$ 在约33.010642 h穿越：此前附录4低扩散系数造成的抑制占优，此后半径收缩的几何增强在该局部尺度上超过扩散系数惩罚。Case A与Case D的中心含水率在约41.197374 h发生第一个有意义的交叉，说明局部输运尺度反转先发生，而宏观水分状态因扩散历史的累积效应稍后才完成反转；两者时间差不能解释为严格的响应延迟。
+
+\begin{figure}[H]
+\centering
+\safeimage{q4_dynamic_mechanism_figure.png}
+\caption{问题四动态输运机制诊断量}
+\label{fig:q4_dynamic}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\safeimage{q4_center_crossover_figure.png}
+\caption{Case A与Case D中心含水率对比}
+\label{fig:q4_crossover}
+\end{figure}
+
+% ============================================================
+\section{数值验证与稳健性}
+% ============================================================
+
+将验证集中在本节，可避免每一问重复说明同一FVM、Picard和边界检查。
+
+\subsection{问题一与问题二的短时收敛检查}
+
+\begin{table}[H]
+\centering
+\caption{问题一、问题二数值验证摘要}
+\label{tab:q12_validation}
+\small
+\begin{tabularx}{\textwidth}{cXXX}
+\toprule
+问题 & 正式/参考配置 & 关键误差结果 & 可靠性检查 \\
+\midrule
+Q1 & 正式 $\Delta r=0.25$ mm，$\Delta t=0.25$ s & 空间由0.5加密至0.25 mm时，1800 s代表场量最大变化 $4.308\times10^{-4}$；时间由0.5减至0.25 s时最大变化 $2.999\times10^{-4}$ & 热/水Robin残差分别约 $3.95\times10^{-12}$、$3.19\times10^{-19}$，Picard最多3次 \\
+Q2 & 正式0.0625 mm/0.125 s；参考0.03125 mm/0.0625 s & 全时段最大水分空间误差 $2.31\times10^{-3}$ 集中在0.25 s表面边界层；$t\ge1800$ s时水分空间误差降至 $4.57\times10^{-6}$，论文表四位结果不变 & 热/水Robin残差约 $7.46\times10^{-9}$、$8.03\times10^{-16}$，Picard平均2.6次、最多3次 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+问题二初始极薄水分边界层对空间分辨率最敏感，因此全时段最大误差不能直接代表论文主要输出时段。本文同时报告全时段误差与 $t\ge1800$ s 结果窗口误差，以避免把早期边界层误差隐藏在单一终值指标中。
+
+\subsection{问题三与问题四的长时间网格收敛}
+
+两问均以干燥完成时间作为核心事件量，同时检查场值误差。代表性空间加密结果如下：
+
+\begin{table}[H]
+\centering
+\caption{问题三与问题四的空间网格加密结果}
+\label{tab:q34_spatial}
+\begin{tabular}{ccc}
+\toprule
+$N$ & Q3：$t_d$/h & Q4：$t_d$/h \\
+\midrule
+400  & 57.486898 & 51.092502 \\
+800  & 57.476617 & 51.091074 \\
+1600 & 57.473481 & 51.090701 \\
+3200 & 57.472607 & 51.090605 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+问题三随网格加密呈接近二阶的收敛趋势，Richardson外推约为57.472270 h；$N=1600$ 与 $N=3200$ 的差约3.1 s。问题四最细三组网格观测阶约为1.967，Richardson外推为51.090573 h。正式Q4生产配置与 $N=3200$、后期1 s参考配置的总烘干时间差为0.000088 h（约0.317 s）。
+
+时间步方面，问题三后期5 s与1 s参考的 $t_d$ 差仅约0.007 s；问题四后期10 s与1 s时间参考的差为 $5.43\times10^{-6}$ h（约0.020 s）。因此两问的生产步长均远小于模型不确定性尺度。
+
+\subsection{事件检测、守恒与物理合理性}
+
+问题三和问题四均在每个内部时间步检查 $M(t)$，而非只在论文输出时刻判断阈值，并对首次跨越区间局部细化。问题四的离散水分代数平衡缺陷最大为
+\begin{equation}
+1.253\times10^{-15},
+\end{equation}
+归一化缺陷为
+\begin{equation}
+2.034\times10^{-11}<10^{-10},
+\end{equation}
+独立连续累计后处理残差为 $2.882\times10^{-6}$。Q4在600 s处采用一次BE重启后，与不重启策略的 $t_d$ 差为0，场差处于已接受离散误差范围内。
+
+所有正式运行均检查 $T>0$ K、$C>0$、$\rho,c_p,k,D$ 正且有限；Picard迭代无异常接受未收敛步骤。上述结果表明数值误差远小于主要物理机制和环境情景带来的差异。
+
+\subsection{问题四的确定性敏感性预算}
+
+问题四最终结果对三个独立来源的确定性敏感性分别为
+\begin{equation}
+\Delta t_{d,\mathrm{num}}=0.000088\ \mathrm h,
+\qquad
+\Delta t_{d,\mathrm{PCHIP-linear}}=-0.003502\ \mathrm h,
+\qquad
+\Delta t_{d,\mathrm{env}}=+0.001430\ \mathrm h.
+\end{equation}
+这些量分别表示数值离散、半径插值方法和长期环境替代方案的影响，不将其合成为统计置信区间。其量级均远小于四工况归因中的几十小时机制效应。
+
+% ============================================================
+\section{模型评价与结论}
+% ============================================================
+
+\subsection{模型优势与局限}
+
+本文的主要优势在于：第一，以同一圆柱径向守恒PDE贯穿前三问，将问题二、问题三解释为物性和时间尺度上的逐级扩展，减少重复建模；第二，节点中心FVM在中心奇点和Robin边界处保持明确的通量守恒结构，并通过空间、时间、边界残差及Q4离散守恒多层检验；第三，问题四不仅给出移动边界解，还从数据一致性、双因素交互、Shapley归因和动态输运尺度四个角度解释收缩与物性变化的共同作用。
+
+模型仍存在以下局限：
+\begin{enumerate}
+    \item 一维径向模型忽略圆柱端面附近的二维热质交换；虽然 $L/R_0=12.5$ 支持主体区域的一维近似，但未用二维模型或实验数据定量验证端面误差；
+    \item 未显式加入蒸发潜热和吸附平衡关系，原因是题目缺少形成量纲一致闭合所需的相变与干固体基准参数；
+    \item 问题三、问题四在附件1之后采用准稳态环境，长期温度是固定半径模型烘干时间的主要模型敏感因素；
+    \item 问题四的 $R(t)$ 来自实测输入，而非由水分场和力学收缩方程内生预测；附件2半径与附录4密度关系也并非严格自洽。
+\end{enumerate}
+
+若获得端面换热数据、长时间烘房实测环境、相平衡参数和干固体密度，可进一步建立二维轴对称热湿模型及热--湿--力全耦合收缩模型进行校核。
+
+\subsection{主要结论}
+
+四问构成同一烘干过程的递进模型体系。问题一表明预热阶段表面先升温、先失水，内部梯度不可忽略；问题二引入状态相关物性后，3 h时温度场已接近平衡，而水分场仍保留显著梯度；问题三在固定半径条件下得到严格全空间烘干时间
+\begin{equation}
+\boxed{t_{d,3}\approx57.47\ \mathrm h};
+\end{equation}
+问题四引入实测收缩与附录4物性后得到
+\begin{equation}
+\boxed{t_{d,4}\approx51.09\ \mathrm h}.
+\end{equation}
+四工况和Shapley结果进一步表明，这一约6.38 h的净缩短不是单一收缩效应，而是大的几何加速与大的物性减速相互抵消后的结果：$\varphi_R=-55.49$ h、$\varphi_P=+49.11$ h。局部输运尺度约在33 h发生反转，并在约41.2 h后体现为中心含水状态相对Q3-like基线的交叉。由此，药材烘干的主控机制随时间由早期的低扩散物性约束逐渐转向后期的收缩几何增强，而最终完成时间仍由内部中心含水率控制。
+
+% ============================================================
+% 参考文献和附录请按竞赛最终版本补入
+% ============================================================
+
+\end{document}

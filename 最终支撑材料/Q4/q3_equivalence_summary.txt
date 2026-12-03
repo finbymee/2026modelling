@@ -1,0 +1,23 @@
+GATE 2 - Q3-EQUIVALENCE REGRESSION SUMMARY (Mode A: constant R, Appendix 3)
+============================================================================
+Gate 1 metric audit : max rel = 2.948e-13 (tol 1e-12) -> PASS
+drying time xi      : 206904.53125 s (57.47348090 h)
+drying time Q3 ref  : 206904.53125 s (57.47348090 h)
+delta td            : +0.000000 s (+0.000e+00 h)
+threshold bracket   : [206904.521484, 206904.531250] width 0.009766 s, M_left=0.1500000016, M_right=0.1499999988, valid=True
+critical location   : 0.0 m
+----------------------------------------------------------------------------
+field regression (common 60 s x 0.1 cm grid, ref = frozen result3.xlsx, 4-decimal):
+  max |dC|            : 5.000e-05 at t=116040.0 s, r=1.50 cm
+  mean |dC|           : 2.485e-05 over 72450 cells
+  mean signed dC      : -5.963e-08 (bias check)
+  representative max|dC| by time (s): 600.000000:3.86e-05, 1800.000000:4.72e-05, 10800.000000:4.82e-05, 86400.000000:4.88e-05, 172800.000000:4.76e-05, 206880.000000:4.97e-05, 206904.531250:4.97e-05, 1.000000:n/a
+  max |dT|            : n/a (no frozen temperature field reference)
+----------------------------------------------------------------------------
+Picard: mean 3.4093 / max 4 / failed 0 / halvings 0 / nominal steps 50861
+frozen Q3: mean 3.4093 / max 4 / failed 0 / halvings 0 / nominal steps 50861
+Robin residuals: heat 1.090e-08 (frozen 1.096e-08), moisture 6.239e-16 (frozen 6.238e-16)
+state ranges: T [301.150000, 323.189862], C [0.05265950, 2.55000000]
+============================================================================
+GATE 2 RESULT: PASS
+============================================================================

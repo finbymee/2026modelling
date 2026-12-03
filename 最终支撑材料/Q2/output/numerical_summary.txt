@@ -1,0 +1,14 @@
+Q2 Numerical Summary
+====================
+Method: Node-centered finite volume method
+Time scheme: Backward Euler
+Nonlinear solver: Jacobi-type Picard iteration
+Final dr: 6.25e-05 m (0.0625 mm)
+Final dt: 0.125 s
+Output dr: 0.001 m
+Output dt: 1 s
+Picard max iterations: 3
+Halving events: 0
+Heat residual max: 7.456265e-09
+Moisture residual max: 8.031656e-16
+Physical checks passed: True

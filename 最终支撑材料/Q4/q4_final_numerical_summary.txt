@@ -1,0 +1,94 @@
+Q4 FINAL NUMERICAL SUMMARY (post-study; pre-Excel)
+==============================================================================
+A. FORMAL ANSWER
+------------------------------------------------------------------------------
+  formal t_d,Q4      = 183926.50391 s = 51.090696 h = 2.1288 d
+  threshold bracket  = [183926.494141, 183926.503906] s (M_left=0.1500000012, M_right=0.1499999962)
+  critical location  = 0.0000 m (0 = center)
+  R(t_d)             = 1.2000 cm
+  physics            : moving R(t) attachment2 piecewise-linear + Appendix 4
+
+B. NUMERICAL CREDIBILITY
+------------------------------------------------------------------------------
+  production config  : N=1600, early dt=0.0625 s (t<600 s), late dt=10 s
+  reference config   : N=3200, late dt=1 s (finest demonstrated-converged grid)
+  E_td(prod vs ref)  = 0.000088 h; Richardson extrapolated td = 51.090573 h (order 1.967)
+  spatial criteria   : |td_N - td_2N| <= 0.005 h AND max valid field diff <= 1e-4 AND surface diff <= 1e-4
+    N=400   E_td=1.428e-03 h, field=6.793e-04, surface=5.315e-04, pass=False
+    N=800   E_td=3.733e-04 h, field=2.141e-04, surface=1.321e-04, pass=False
+    N=1600  E_td=9.549e-05 h, field=6.724e-05, surface=3.299e-05, pass=True
+  temporal (N=1600): dt=1/2/5/10 s -> |dtd vs dt=1| <= 5.425e-06 h, field <= 1.011e-05
+  600-s transition policy: adopt one BE restart at the 600-s transition as the frozen production policy (dt=10 check passed: essentially the same physical result, and it avoids the very large 0.0625->10 s variable-step ratio)
+  discrete balance (production run, 27933 accepted substeps):
+    the discrete algebraic balance defect is at floating-point roundoff scale:
+    max |epsilon_balance| = 1.253e-15 (t=29.4 s); the normalized defect is below
+    1e-10 (max normalized defect = 2.034e-11).
+    continuous post-processing residual (reported separately):
+    max |epsilon_cum|     = 2.882e-06 (t=650.0 s)
+    refinement (dt=2 s): N=400 max|eps|=1.39e-15 cum=2.76e-08; N=1600 max|eps|=1.25e-15 cum=3.89e-08; N=3200 max|eps|=1.46e-15 cum=4.39e-08
+    note: epsilon_cum is quadrature/time-integration dominated (N-insensitive
+    at fixed dt, strongly reduced under dt refinement); the two diagnostics
+    are different in nature and are reported separately.
+    observer hook bit-exactness (td == cached) confirmed for all instrumented runs: True
+
+C. DATA CONSISTENCY (conditional on rho(C) as wet bulk density)
+------------------------------------------------------------------------------
+  S_cons(0) = 1.000000 (unity by construction)
+  S_cons minimum = 0.720253 at t = 6.000 h (minimum over the audited time marks (0..48 h every 6 h + drying end))
+  S_cons(t_d) = 0.890290
+  the consistency ratio equals unity by construction at t=0, falls below unity rapidly during early shrinkage, reaches its largest deviation around 6.000 h (S_cons=0.720253), and partially recovers later while remaining below unity at drying completion (S_cons=0.890290).
+  actual drying end (M=0.15): R_obs(t_d) = 1.2000 cm vs R_ideal(t_d) = 1.2718 cm
+    (Delta_R_structure = -0.0718 cm, S_cons = 0.890290)
+  theoretical limiting consistency check (hypothetical uniform C=0):
+    R_dry,ideal = 1.2112 cm vs attachment-2 final observed = 1.198 cm -> observed final contraction STRONGER than the idealized C=0 density relation predicts
+  max |Delta_R_structure| = 0.2450 cm at t=6.000 h (audited marks)
+  caution: Deviations may reflect tissue deformation, pore restructuring, limitations of interpreting rho(C) as bulk density, and limitations of the constant-length/global-shrinkage assumptions. They are NOT proof of pore collapse or structural damage.
+
+D. MECHANISM ATTRIBUTION (one frozen production discretization)
+------------------------------------------------------------------------------
+  Case A (fixed R, App3)  : 57.473475 h
+  Case B (moving R, App3) : 25.243612 h
+  Case C (fixed R, App4)  : 129.844675 h
+  Case D (moving R, App4) : 51.090696 h
+  conditional factorial effects (each condition fixes the other factor):
+    B-A (shrinkage | App3) = -32.229864 h; C-A (property | fixed R) = +72.371200 h
+    D-C (shrinkage | App4) = -78.753979 h; D-B (property | moving R) = +25.847084 h
+  interaction = -46.524116 h -> shrinkage and property changes are highly
+    non-additive: the App4 diffusivity penalty is largely removed once the
+    radius shrinks (geometry shortens the diffusion path and dries the
+    material into a state where D4/D3 is larger).
+  order-symmetric Shapley allocation (fair numerical split of D-A within
+    the two-factor model system; NOT an experimentally causal effect):
+    phi_R = -55.491922 h, phi_P = +49.109142 h (closure error 0.00e+00 s)
+  larger |Shapley|        : geometry (radius shrinkage)
+  Case D vs Q3 (57.47348 h): -6.382785 h
+
+E. DYNAMIC MECHANISM
+------------------------------------------------------------------------------
+  early stage             : Case D vs Case A: slower (D center moisture significantly above A early)
+  Lambda_center crosses 1 : 33.010642 h
+  A/D center crossover    : 41.197374 h
+  the local transport-scale reversal (33.0106 h) precedes the macroscopic
+  moisture-state crossover (41.1974 h), consistent with the cumulative
+  memory of the diffusion process (not a strict response delay).
+    t=6.0000_h  G_R=2.1188 Q_D=0.1910 Lambda=0.4046 tau_R/t=1.6326 tau_eff/t=0.3055
+    t=12.0000_h G_R=2.5682 Q_D=0.2145 Lambda=0.5508 tau_R/t=2.0086 tau_eff/t=0.3931
+    t=24.0000_h G_R=2.7594 Q_D=0.2962 Lambda=0.8172 tau_R/t=2.3524 tau_eff/t=0.5388
+    t=36.0000_h G_R=2.7778 Q_D=0.3810 Lambda=1.0583 tau_R/t=2.4917 tau_eff/t=0.6725
+    t=48.0000_h G_R=2.7778 Q_D=0.4573 Lambda=1.2704 tau_R/t=2.5632 tau_eff/t=0.7959
+    t=51.0907_h G_R=2.7778 Q_D=0.4757 Lambda=1.3214 tau_R/t=2.5762 tau_eff/t=0.8262
+  note: Lambda and tau_eff are local scale diagnostics, not drying-rate ratios.
+
+F. SENSITIVITY / UNCERTAINTY BUDGET (separate deterministic scales)
+------------------------------------------------------------------------------
+  Delta_t_numerical      = 0.000088 h (prod vs ref; Richardson pair 0.000095 h)
+  Delta_t_radius_interp  = -0.003502 h (linear -> PCHIP)
+  Delta_t_environment    = +0.001430 h (baseline -> attachment-1 tail average)
+  reported separately; no statistical combination; no td = x +/- y statement.
+
+WARNINGS
+------------------------------------------------------------------------------
+  * 600-s transition: earlier dt=5 hygiene check marginally exceeded its 1e-5 field threshold (1.43e-5) with exactly zero td shift. The production dt=10 check PASSED (|dtd|=0.00000 s, field 5.729e-05 <= 6.724e-05 prod/ref); one BE restart at t=600 s is frozen as the final production policy.
+  * stage5 cache-labelling defect found and fixed during this study: radius_tag/env_tag were not forwarded to run_and_cache, which silently produced baseline runs under sensitivity labels (detected via an impossible exact-zero field difference); caches purged and rerun.
+==============================================================================
+STOP BEFORE FINAL EXCEL: result4.xlsx / paper Table 6 NOT generated.

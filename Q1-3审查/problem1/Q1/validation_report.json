@@ -1,0 +1,177 @@
+{
+  "numerical_settings": {
+    "method": "Node-centered finite volume method",
+    "time_scheme": "Backward Euler",
+    "nonlinear_solver": "Picard iteration",
+    "calculation_dr_m": 6.25e-05,
+    "calculation_dr_mm": 0.0625,
+    "calculation_dt_s": 0.0625,
+    "output_dr_m": 0.001,
+    "output_dr_cm": 0.1,
+    "output_dt_s": 1.0,
+    "picard_tolerance": 1e-08,
+    "picard_max_iterations_allowed": 100,
+    "picard_max_iterations_used": 3,
+    "picard_halving_events": 0,
+    "final_elapsed_seconds": 43.10097979201237
+  },
+  "joint_convergence": {
+    "description": "dr 与 dt 同步减半的三级联合加密; 相邻两档在全部 1800 个输出时刻、21 个输出位置逐点比对。endpoint_max_change 只看 t=1800 s (旧做法, 会低估误差两个数量级); fulltime_max_change 为全时程最大值; paper_times_max_change 为表1/表2 所在 7 个时刻的最大值。",
+    "cases": [
+      {
+        "dr_m": 0.00025,
+        "dr_mm": 0.25,
+        "dt_s": 0.25,
+        "n_intervals": 80,
+        "elapsed_seconds": 7.125893542019185,
+        "picard_max_iterations": 3,
+        "T_center": 33.575635424786235,
+        "T_surface": 36.785720362695834,
+        "C_center": 2.5499918131313,
+        "C_surface": 1.51039961678131,
+        "endpoint_max_change": 0.00014299857119937087,
+        "fulltime_max_change_T": 0.0002513983542087317,
+        "fulltime_max_change_C": 0.01245214042951881,
+        "fulltime_max_change_C_at": {
+          "time_s": 3.0,
+          "radius_cm": 2.0
+        },
+        "paper_times_max_change_T": 0.0002508671663505879,
+        "paper_times_max_change_C": 0.0014826474680393886,
+        "error_profile_C": {
+          "1": 0.009341332521035639,
+          "3": 0.01245214042951881,
+          "10": 0.0072790727150491286,
+          "30": 0.0032775817681818253,
+          "100": 0.0014826474680393886,
+          "300": 0.0006695711278812411,
+          "600": 0.00039090928472829134,
+          "1800": 0.0001420733136550112
+        },
+        "rows_exceeding_5e-5_C_last_time_s": 1800.0,
+        "selected": false
+      },
+      {
+        "dr_m": 0.000125,
+        "dr_mm": 0.125,
+        "dt_s": 0.125,
+        "n_intervals": 160,
+        "elapsed_seconds": 13.45527079096064,
+        "picard_max_iterations": 3,
+        "T_center": 33.575492426215035,
+        "T_surface": 36.78564460129729,
+        "C_center": 2.5499922417084946,
+        "C_surface": 1.5102813139230888,
+        "endpoint_max_change": 7.322429433287425e-05,
+        "fulltime_max_change_T": 0.00012253517313354223,
+        "fulltime_max_change_C": 0.006121358998261606,
+        "fulltime_max_change_C_at": {
+          "time_s": 1.0,
+          "radius_cm": 2.0
+        },
+        "paper_times_max_change_T": 0.00012245096937135713,
+        "paper_times_max_change_C": 0.00037770491462385536,
+        "error_profile_C": {
+          "1": 0.006121358998261606,
+          "3": 0.0034292364992292157,
+          "10": 0.0015347373687299992,
+          "30": 0.0007994330373151115,
+          "100": 0.00037770491462385536,
+          "300": 0.00017375407096054118,
+          "600": 0.00010182325202379161,
+          "1800": 3.82307103863333e-05
+        },
+        "rows_exceeding_5e-5_C_last_time_s": 1396.0,
+        "selected": false
+      },
+      {
+        "dr_m": 6.25e-05,
+        "dr_mm": 0.0625,
+        "dt_s": 0.0625,
+        "n_intervals": 320,
+        "elapsed_seconds": 43.10097979201237,
+        "picard_max_iterations": 3,
+        "T_center": 33.5754192019207,
+        "T_surface": 36.78560353508906,
+        "C_center": 2.5499923555704327,
+        "C_surface": 1.5102490183685404,
+        "endpoint_max_change": null,
+        "fulltime_max_change_T": null,
+        "fulltime_max_change_C": null,
+        "paper_times_max_change_T": null,
+        "paper_times_max_change_C": null,
+        "error_profile_C": null,
+        "selected": true
+      }
+    ],
+    "selected_dr_m": 6.25e-05,
+    "selected_dt_s": 0.0625,
+    "selection_reason": "取最细一档 dr=0.0625 mm, dt=0.0625 s。上一档到本档: 末时刻最大变化 7.32e-05, 全时程最大变化 T 1.23e-04 / C 6.12e-03 (出现在 t=1 s, r=2 cm), 表1/表2 时刻最大变化 T 1.22e-04 / C 3.78e-04。",
+    "error_localization_note": "误差集中在 t=1~3 s 的表面节点: 初始水分边界层厚度 sqrt(D*t)~0.07 mm 薄于网格; 随边界层增厚误差迅速衰减 (见 error_profile_C)。每加密一级误差约减半, 与 Backward Euler 一阶精度一致。"
+  },
+  "physical_validation": {
+    "checks": {
+      "temperature_surface_ge_center": true,
+      "moisture_surface_le_center": true,
+      "temperature_surface_gt_center_final": true,
+      "moisture_surface_lt_center_final": true,
+      "moisture_positive": true,
+      "moisture_not_above_initial": true,
+      "temperature_bounded": true,
+      "moisture_bounded": true
+    },
+    "all_checks_passed": true,
+    "final_time_s": 1800.0,
+    "temperature_final": {
+      "center": 33.5754192019207,
+      "surface": 36.78560353508906,
+      "surface_minus_center": 3.210184333168357
+    },
+    "moisture_final": {
+      "center": 2.5499923555704327,
+      "surface": 1.5102490183685404,
+      "surface_minus_center": -1.0397433372018923
+    },
+    "bounds": {
+      "temperature_min": 27.999999999999904,
+      "temperature_max": 36.78560353508906,
+      "moisture_min": 1.5102490183685404,
+      "moisture_max": 2.5500000000000034
+    },
+    "final_profile": {
+      "distance_cm": [
+        0.0,
+        0.5,
+        1.0,
+        1.5,
+        2.0
+      ],
+      "temperature": [
+        33.5754192019207,
+        33.77207499128794,
+        34.36423022824307,
+        35.36218382702433,
+        36.78560353508906
+      ],
+      "moisture": [
+        2.5499923555704327,
+        2.5497233335883513,
+        2.5382960511886834,
+        2.37547291446729,
+        1.5102490183685404
+      ]
+    }
+  },
+  "surface_equation_residuals": {
+    "heat_max": 1.4502177236863645e-11,
+    "moisture_max": 2.670271366219182e-19
+  },
+  "final_recommended_configuration": {
+    "dr_m": 6.25e-05,
+    "dr_mm": 0.0625,
+    "dt_s": 0.0625,
+    "output_dr_m": 0.001,
+    "output_dt_s": 1.0,
+    "reason": "采用三级联合加密中的最细配置。表1/表2 所在时刻的离散误差 < 4e-4; result1.xlsx 中 t<~64 s 表面附近的行误差可达 1e-3 量级 (一阶时间格式在初始边界层处的固有限制), 论文如实报告。"
+  }
+}
